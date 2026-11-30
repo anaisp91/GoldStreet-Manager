@@ -1,29 +1,43 @@
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap");
+
 @import "tailwindcss";
 
 :root {
-  font-family: Arial, sans-serif;
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  /* TIPOGRAFÍAS */
+  --font-display: "Fraunces", serif;
+  --font-body: "Inter", sans-serif;
 
-  color: #222;
-  background: #fff;
-}
+  /* FONDOS */
+  --color-background: rgb(23 22 21);
+  --color-surface: rgb(37 34 32);
+  --color-surface-raised: rgb(48 44 41);
 
-* {
-  box-sizing: border-box;
+  /* ACENTOS */
+  --color-accent: rgb(196 119 91);
+  --color-accent-light: rgb(217 161 138);
+
+  /* TEXTOS */
+  --color-text: rgb(241 236 229);
+  --color-text-muted: rgb(183 174 165);
+
+  /* BORDES */
+  --color-border: rgb(73 66 60);
 }
 
 body {
   margin: 0;
-  min-width: 320px;
-  min-height: 100vh;
+  background-color: var(--color-background);
+  color: var(--color-text);
+  font-family: var(--font-body);
 }
 
-button,
-input,
-textarea,
-select {
-  font: inherit;
+/* Autocompletado de Chrome */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active {
+  -webkit-box-shadow: 0 0 0 1000px var(--color-surface-raised) inset;
+  -webkit-text-fill-color: var(--color-text);
+  caret-color: var(--color-text);
+  transition: background-color 9999s ease-out;
 }

@@ -41,14 +41,14 @@ export const Register = () => {
     <>
       <header className="bg-black py-4 text-blue-600 flex flex-row px-10  items-center">
         <p className="text-blue-600 uppercase tracking-widest text-2xl">
-          [NOMBRE]
+          Astria
         </p>
       </header>
       <main className="min-h-screen bg-black text-gray-400 flex flex-col py-20 items-center">
         <h1 className="pb-10 text-5xl text-white uppercase tracking-wider font-bold">
           Registro
         </h1>
-        <p className="px-10 text-center">
+        <p className="px-10 text-center text-lg">
           <span className="text-blue-600 ">
             ¿Gestionas un estudio de tatuajes?{" "}
           </span>
@@ -109,11 +109,8 @@ export const Register = () => {
         </form>
 
         <div className="mt-4 text-center">
-          <p className="text-base">¿Ya tienes cuenta?</p>
-          <Link
-            to="/login"
-            className="text-blue-600 text-base hover:text-white"
-          >
+          <p className="text-lg">¿Ya tienes cuenta?</p>
+          <Link to="/login" className="text-blue-600 text-lg hover:text-white">
             Login
           </Link>
         </div>

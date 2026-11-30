@@ -45,21 +45,21 @@ export const Login = () => {
   };
   return (
     <>
-      <header className="bg-black py-4 text-blue-600 flex flex-row px-10  items-center">
-        <p className="text-blue-600 uppercase tracking-widest text-2xl">
-          [NOMBRE]
+      <header className="bg-(--color-background) py-4  flex flex-row px-10  items-center">
+        <p className="text-(--color-accent) font-(family-name:--font-display) uppercase tracking-widest text-2xl">
+          Traça
         </p>
       </header>
-      <main className="min-h-screen bg-black text-gray-400 flex flex-col py-20 items-center">
-        <h1 className="pb-10 text-5xl text-white uppercase tracking-wider font-bold">
+      <main className="min-h-screen bg-(--color-background) text-(--color-text-muted) flex flex-col py-10 items-center">
+        <h1 className="pb-10 text-5xl text-(--color-text) uppercase tracking-wider font-(family-name:--font-display) font-medium">
           Login
         </h1>
-        <p className="px-10 text-center">
-          <span className="text-blue-600 ">Inicia sesión </span>y empieza a
-          compartir.
+        <p className="px-10 text-center text-(--color-text-muted)">
+          <span className="text-(--color-accent) ">Inicia sesión </span>y
+          empieza a compartir.
         </p>
         <form
-          className="w-full max-w-sm px-6 flex flex-col gap-5 my-8"
+          className="w-full max-w-sm px-6 flex flex-col gap-5 my-12"
           onSubmit={handleSubmit}
         >
           <div className="flex flex-col gap-2">
@@ -72,7 +72,7 @@ export const Login = () => {
                 setFormData({ ...formData, email: e.target.value })
               }
               required
-              className="w-full border border-gray-600 bg-black rounded-md px-4 py-3 text-white "
+              className="w-full border border-(--color-border) bg-(--color-surface-raised) rounded-md px-4 py-3 text-(--color-text) focus:outline-none focus:border-(--color-accent) "
             />
           </div>
           <div className="flex flex-col gap-2">
@@ -85,24 +85,26 @@ export const Login = () => {
                 setFormData({ ...formData, password: e.target.value })
               }
               required
-              className="w-full border border-gray-600 bg-black rounded-md px-4 py-3 text-white "
+              className="w-full border border-(--color-border) bg-(--color-surface-raised) rounded-md px-4 py-3 text-(--color-text) "
             />
           </div>
           <button
             type="submit"
             disabled={loading || ok}
-            className="bg-blue-600 py-3 text-white uppercase rounded-md mt-4 border border-transparent hover:bg-transparent active:bg-transparent  hover:border-blue-600 active:border-blue-600 active:scale-95 transition-colors duration-300"
+            className="bg-(--color-accent) py-3 text-(--color-text) uppercase rounded-md mt-4 border border-transparent hover:bg-transparent active:bg-transparent  hover:border-(--color-accent) active:border-(--color-accent) active:scale-95 transition-colors duration-300 focus:outline-none focus:border-(--color-accent)"
           >
             {loading ? "Iniciando sesión" : "Inicia sesión"}
           </button>
           {error && <p>{error}</p>}
           {ok && <p>Redirigiendo...</p>}
         </form>
-        <div className="mt-4 text-center">
-          <p className="text-base">¿No tienes cuenta?</p>
+        <div className="text-center">
+          <p className="text-base text-(--color-text-muted)">
+            ¿No tienes cuenta?
+          </p>
           <Link
             to="/register"
-            className="text-blue-600 text-base hover:text-white"
+            className="text-(--color-accent) text-base hover:text-(--color-text) transition-colors duration-300"
           >
             Regístrate
           </Link>
