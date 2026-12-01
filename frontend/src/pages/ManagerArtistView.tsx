@@ -64,15 +64,13 @@ export const ManagerArtistView = () => {
   }, [artistId]);
 
   return (
-    <section className="bg-black min-h-screen py-14 px-10 flex flex-col gap-3">
+    <section className="bg-(--color-background) min-h-screen py-14 px-10 flex flex-col gap-3">
       {loadingArtist && <p className="text-white text-lg">Cargando Artista</p>}
       {errorArtist && <p className="text-white text-lg">{errorArtist}</p>}
-      <p className="text-gray-400 text-xl uppercase">
-        Panel de gestión / Artistas
-      </p>
-      <div className="flex flex-row gap-6 px-4 my-3 items-center">
+      <p className="text-gray-400 text-lg uppercase">Panel de artista</p>
+      <div className="flex flex-row gap-6 px-2 my-3 items-center">
         <svg
-          className="w-14 h-14 text-blue-600"
+          className="w-10 h-10 text-(--color-accent)"
           aria-hidden="true"
           xmlns="http://www.w3.org/2000/svg"
           width="24"

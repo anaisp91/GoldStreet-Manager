@@ -6,12 +6,12 @@ export type ArtistCardProps = {
 
 export const ArtistCard = ({ name, id }: ArtistCardProps) => {
   return (
-    <li className="bg-gray-900 border  rounded-lg p-4 mb-4">
+    <li className="bg-(--color-surface) border border-(--color-border) rounded-lg p-4 mb-4">
       <Link to={`/artistView/${id}`}>
-        <div className="flex justify-between text-white py-3 px-2">
+        <div className="flex justify-between text-(--color-text) py-3 px-2">
           <div className="flex gap-4">
             <svg
-              className="w-7 h-7 text-blue-600"
+              className="w-7 h-7 text-(--color-accent)"
               aria-hidden="true"
               xmlns="http://www.w3.org/2000/svg"
               width="24"
@@ -25,11 +25,11 @@ export const ArtistCard = ({ name, id }: ArtistCardProps) => {
                 clipRule="evenodd"
               />
             </svg>
-            <p className="text-2xl text-white">{name}</p>
+            <p className="text-2xl text-(--color-text)">{name}</p>
           </div>
 
           <svg
-            className="w-7 h-7 text-gray-800 dark:text-white"
+            className="w-7 h-7 text-(--color-text-muted)"
             aria-hidden="true"
             xmlns="http://www.w3.org/2000/svg"
             width="24"

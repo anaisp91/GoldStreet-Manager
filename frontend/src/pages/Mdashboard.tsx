@@ -39,25 +39,31 @@ export const Mdashboard = () => {
   }, [user]);
 
   return (
-    <section className="bg-black flex flex-col gap-3 min-h-screen py-14 px-10">
-      {loading && <p>Cargando artistas</p>}
-      {error && <p>{error}</p>}
-      <p className="text-gray-400 text-xl">Panel de gestión</p>
-      <p className="text-white text-2xl pt-5">Hola, {user?.name}</p>
-      <h2 className="text-white text-5xl uppercase font-bold tracking-wider p-1">
+    <section className="bg-(--color-background) flex flex-col gap-3 min-h-screen py-10 px-10">
+      {loading && (
+        <p className="text-center text-(--color-texts">Cargando artistas</p>
+      )}
+      {error && <p className="text-center text-(--color-text">{error}</p>}
+      <p className="text-(--color-text-muted) text-xl uppercase">
+        Panel de gestión
+      </p>
+      <p className="text-(--color-text) text-2xl pt-5">Hola, {user?.name}</p>
+      <h2 className="text-(--color-text) text-5xl font-(family-name:--font-display) uppercase font-medium tracking-wide p-1">
         Tu Equipo
       </h2>
 
       <Link
         to="/add"
-        className="text-center bg-blue-600 py-2 rounded-md text-white text-lg"
+        className="text-center bg-(--color-accent) py-3 rounded-md text-(--color-text) text-xl mt-2"
       >
         Añadir Artista
       </Link>
 
-      <h3 className="text-white text-2xl p-4 tracking-wide">Artistas</h3>
+      <h3 className="text-(--color-text) text-xl p-4 mt-3 tracking-wide uppercase">
+        Artistas
+      </h3>
       {!loading && !error && artists.length === 0 && (
-        <p className="text-gray-400 text-lg text-center py-4">
+        <p className="text-(--color-text-muted) text-lg text-center py-4">
           Aún no tienes artistas,
           <br /> añadelos pinchando el botón de arriba
         </p>
