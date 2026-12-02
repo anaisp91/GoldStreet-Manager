@@ -5,9 +5,9 @@ export type SetsSummaryProps = {
 
 export const SetsSummary = ({ total, title }: SetsSummaryProps) => {
   return (
-    <div className=" bg-gray-900 border border-gray-700 rounded-lg py-4 flex flex-row gap-6 px-8 items-center my-3">
+    <div className=" bg-(--color-surface)  rounded-lg py-4 flex flex-row gap-6 px-8 items-center my-3">
       <svg
-        className="w-8 h-8 text-blue-600"
+        className="w-8 h-8 text-(--color-accent)"
         aria-hidden="true"
         xmlns="http://www.w3.org/2000/svg"
         width="24"
@@ -22,9 +22,9 @@ export const SetsSummary = ({ total, title }: SetsSummaryProps) => {
         />
       </svg>
 
-      <div className="flex flex-col">
-        <p className="text-gray-500 uppercase text-lg">{title}</p>
-        <p className="text-white text-xl font-bold">{total} conjuntos</p>
+      <div className="flex  items-center">
+        <p className="text-(--color-text-muted) uppercase text-lg">{title}</p>
+        <p className="text-(--color-text) text-xl font-bold">{total} </p>
       </div>
     </div>
   );

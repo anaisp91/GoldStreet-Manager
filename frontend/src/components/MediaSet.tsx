@@ -17,13 +17,13 @@ export const MediaSet = ({
   return (
     <li
       key={id}
-      className="bg-gray-900 py-4 my-4 border border-gray-700 rounded-lg"
+      className="bg-(--color-surface) py-4 my-4 border border-(--color-border) rounded-lg"
     >
       <Link to={to}>
         <div className="flex flex-row justify-between items-center px-7">
           <div className="flex flex-row items-center gap-6">
             <svg
-              className="w-9 h-9 text-blue-600"
+              className="w-9 h-9 text-(--color-accent)"
               aria-hidden="true"
               xmlns="http://www.w3.org/2000/svg"
               width="24"
@@ -40,14 +40,21 @@ export const MediaSet = ({
               />
             </svg>
             <div className="flex flex-col ">
-              <p className="font-bold text-lg text-white uppercase">{name}</p>
-              <p className="text-gray-400">{createdAt}</p>
-              <p className="text-gray-400">{photoTotal} fotografías</p>
+              <p className="font-semibold text-lg text-(--color-text) font-(family-name:--font-display) uppercase">
+                {name}
+              </p>
+              <p className="text-(--color-text-muted)">{createdAt}</p>
+              {photoTotal === 1 && (
+                <p className="text-(--color-text-muted">{photoTotal} Foto</p>
+              )}
+              {photoTotal > 1 && (
+                <p className="text-(--color-text-muted">{photoTotal} Fotos</p>
+              )}
             </div>
           </div>
 
           <svg
-            className="w-7 h-7 text-gray-800 dark:text-white"
+            className="w-7 h-7 text-(--color-text-muted)"
             aria-hidden="true"
             xmlns="http://www.w3.org/2000/svg"
             width="24"

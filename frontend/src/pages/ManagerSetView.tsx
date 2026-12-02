@@ -32,33 +32,42 @@ export const ManagerSetView = () => {
 
   return (
     <>
-      {loading && <p>Cargando conjunto</p>}
-      {error && <p>{error}</p>}
+      {loading && (
+        <p className="text-center text-(--color-text)">Cargando conjunto</p>
+      )}
+      {error && <p className="text-center text-(--color-text)">{error}</p>}
       {!loading && !error && mediaSet && (
         <>
-          <section className="bg-black min-h-screen py-14 px-10 flex flex-col gap-3">
-            <p className="text-gray-400 uppercase text-lg">Panel de gestión</p>
-            <h2 className="text-white text-4xl uppercase tracking-wider">
-              Conjunto <span className="text-blue-600">{mediaSet.name}</span>
+          <section className="bg-(--color-background) min-h-screen py-10 px-10 flex flex-col gap-3">
+            <p className="text-(--color-text-muted) uppercase text-lg">
+              Panel de colección
+            </p>
+            <h2 className="text-(--color-text) text-4xl font-(family-name:--font-display) uppercase tracking-wider pt-4 pb-2">
+              Colección{" "}
+              <span className="text-(--color-accent)">{mediaSet.name}</span>
             </h2>
-            <p className="text-gray-400 text-xl pb-5">
+            <p className="text-(--color-text-muted) text-xl pb-5">
               Creado el {mediaSet.createdAt}
             </p>
             {mediaSet.description && (
-              <div className="bg-gray-900 rounded-lg py-5 px-4 flex flex-col gap-3 mb-5">
-                <p className="text-white uppercase w-full ">Descripción:</p>
-                <p className="text-gray-400 text-lg w-full">
+              <div className="bg-(--color-surface) border border-(--color-border) rounded-lg py-5 px-4 flex flex-col gap-3 mb-5">
+                <p className="text-(--color-text) text-lg w-full ">
+                  Descripción:
+                </p>
+                <p className="text-(--color-text-muted) text-lg w-full">
                   {mediaSet.description}
                 </p>
               </div>
             )}
 
-            <section className="py-10">
-              <p className="text-white text-2xl font-bold">Fotografías</p>
-              <ul className="text-white text-lg font-bold grid grid-cols-1 gap-4 py-8 ">
+            <section className="py-8">
+              <p className="text-(--color-text) text-2xl font-bold">
+                Fotografías
+              </p>
+              <ul className="text-(--color-text) text-lg font-bold grid grid-cols-1 gap-4 py-8 ">
                 {mediaSet.files.map((file) => (
                   <li className="flex flex-col gap-2" key={file.publicId}>
-                    <div className="w-full aspect-square rounded-lg bg-gray-900 ">
+                    <div className="w-full aspect-square rounded-lg bg-(--color-surface) ">
                       <img
                         src={file.url}
                         alt={`fotografía del conjunto ${mediaSet.name}`}
@@ -70,7 +79,7 @@ export const ManagerSetView = () => {
                         "/upload/",
                         "/upload/fl_attachment,f_jpg/",
                       )}
-                      className="w-full bg-blue-600 py-3 rounded-lg text-center border border-blue-600 hover:bg-transparent active:bg-transparent"
+                      className="w-full bg-(--color-accent) py-3 mt-3 rounded-lg text-center border border-(--color-border) hover:bg-transparent active:bg-transparent"
                     >
                       Descargar
                     </a>
@@ -83,7 +92,7 @@ export const ManagerSetView = () => {
               className="flex flex-row gap-2 justify-center py-2"
             >
               <svg
-                className="w-7 h-7 text-gray-400"
+                className="w-7 h-7 text-(--color-text-muted)"
                 aria-hidden="true"
                 xmlns="http://www.w3.org/2000/svg"
                 width="24"
@@ -100,7 +109,9 @@ export const ManagerSetView = () => {
                 />
               </svg>
 
-              <p className="text-gray-400 text-lg">Volver a los conjuntos</p>
+              <p className="text-(--color-text-muted) text-lg">
+                Panel de artista
+              </p>
             </Link>
           </section>
         </>

@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { MediaSet, SetsSummary } from "../components";
-import { useParams } from "react-router-dom";
+import { useParams, Link } from "react-router-dom";
 import type { Artist, MediaSetManagerSummary } from "../types";
 import { getArtistById } from "../services/artistService";
 import { getMediaByArtist } from "../services/mediaSetService";
@@ -26,7 +26,6 @@ export const ManagerArtistView = () => {
       setErrorArtist(null);
       try {
         const artist = await getArtistById(artistId);
-        console.log("Artista recibido", artist);
         if (!artist) {
           setErrorArtist("Artista no encontrado");
           return;
@@ -64,10 +63,18 @@ export const ManagerArtistView = () => {
   }, [artistId]);
 
   return (
-    <section className="bg-(--color-background) min-h-screen py-14 px-10 flex flex-col gap-3">
-      {loadingArtist && <p className="text-white text-lg">Cargando Artista</p>}
-      {errorArtist && <p className="text-white text-lg">{errorArtist}</p>}
-      <p className="text-gray-400 text-lg uppercase">Panel de artista</p>
+    <section className="bg-(--color-background) min-h-screen py-10 px-10 flex flex-col gap-3">
+      {loadingArtist && (
+        <p className="text-(--color-text) text-lg text-center">
+          Cargando Artista
+        </p>
+      )}
+      {errorArtist && (
+        <p className="text-(--color-text) text-lg text-center">{errorArtist}</p>
+      )}
+      <p className="text-(--color-text-muted) text-lg uppercase">
+        Panel de artista
+      </p>
       <div className="flex flex-row gap-6 px-2 my-3 items-center">
         <svg
           className="w-10 h-10 text-(--color-accent)"
@@ -87,18 +94,20 @@ export const ManagerArtistView = () => {
 
         <div>
           {!loadingArtist && !errorArtist && artist && (
-            <h2 className="text-blue-600 text-4xl">{artist.name}</h2>
+            <h2 className="text-(--color-accent) text-4xl font-(family-name:--font-display)">
+              {artist.name}
+            </h2>
           )}
         </div>
       </div>
       <SetsSummary
-        title="Conjuntos disponibles"
+        title="Colecciones disponibles"
         total={mediaSets?.length ?? 0}
       />
-      <section>
+      <section className="py-7">
         {errorMedia && <p>{errorMedia}</p>}
-        <p className="text-white text-xl font-bold">Sus conjuntos</p>
-        {loadingMedia && <p>Cargando conjuntos</p>}
+        <p className="text-(--color-text) text-xl font-bold">Sus colecciones</p>
+        {loadingMedia && <p>Cargando colecciones</p>}
         {!loadingMedia && !errorMedia && mediaSets && (
           <ul>
             {mediaSets.map((media) => (
@@ -113,6 +122,27 @@ export const ManagerArtistView = () => {
           </ul>
         )}
       </section>
+      <Link to={"/mdash"} className="flex flex-row gap-2 justify-center py-2">
+        <svg
+          className="w-7 h-7 text-(--color-text-muted)"
+          aria-hidden="true"
+          xmlns="http://www.w3.org/2000/svg"
+          width="24"
+          height="24"
+          fill="none"
+          viewBox="0 0 24 24"
+        >
+          <path
+            stroke="currentColor"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            strokeWidth="2"
+            d="M5 12h14M5 12l4-4m-4 4 4 4"
+          />
+        </svg>
+
+        <p className="text-(--color-text-muted) text-lg">Panel de gestión</p>
+      </Link>
     </section>
   );
 };
