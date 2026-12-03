@@ -106,20 +106,26 @@ export const ManagerArtistView = () => {
       />
       <section className="py-7">
         {errorMedia && <p>{errorMedia}</p>}
-        <p className="text-(--color-text) text-xl font-bold">Sus colecciones</p>
+
         {loadingMedia && <p>Cargando colecciones</p>}
         {!loadingMedia && !errorMedia && mediaSets && (
-          <ul>
-            {mediaSets.map((media) => (
-              <MediaSet
-                to={`/mset/${media.id}`}
-                id={media.id}
-                name={media.name}
-                createdAt={media.createdAt}
-                photoTotal={media.photoTotal}
-              />
-            ))}
-          </ul>
+          <>
+            <p className="text-(--color-text) text-xl font-bold">
+              Sus colecciones
+            </p>
+            <ul>
+              {mediaSets.map((media) => (
+                <MediaSet
+                  key={media.id}
+                  to={`/mset/${media.id}`}
+                  id={media.id}
+                  name={media.name}
+                  createdAt={media.createdAt}
+                  photoTotal={media.photoTotal}
+                />
+              ))}
+            </ul>
+          </>
         )}
       </section>
       <Link to={"/mdash"} className="flex flex-row gap-2 justify-center py-2">

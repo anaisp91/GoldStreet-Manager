@@ -57,19 +57,25 @@ export const ArtistSetView = () => {
 
       {!loading && !error && mediaSet && (
         <section className="bg-black min-h-screen py-14 px-10 flex flex-col gap-3">
-          <p className="text-gray-400 uppercase text-lg">Panel de gestión</p>
-          <h2 className="text-blue-600 text-5xl uppercase pt-5 tracking-wider font-extrabold">
+          <p className="text-(--color-text-muted) uppercase text-lg">
+            Panel de colección
+          </p>
+          <h2 className="text-(--color-accent) text-5xl uppercase py-4 tracking-wide font-(family-name:--font-display) font-medium">
             {mediaSet?.name}
           </h2>
-          <p className="text-gray-400 text-lg">
+          <p className="text-(--color-text-muted) text-lg">
             Creado el {mediaSet?.createdAt}
           </p>
           {mediaSet.description && (
-            <p className="text-gray-400 text-xl">{mediaSet?.description}</p>
+            <p className="text-(--color-text-muted) text-lg pt-6">
+              {mediaSet?.description}
+            </p>
           )}
           <section className="py-6">
-            <p className="text-white text-2xl font-bold">Fotografías</p>
-            <ul className="text-white text-lg font-bold grid grid-cols-2 gap-4 py-8 ">
+            <p className="text-(--color-text) text-2xl font-semibold">
+              Fotografías
+            </p>
+            <ul className="text-(--color-text) text-lg font-bold grid grid-cols-1 gap-4 py-8 ">
               {mediaSet.files.map((file) => (
                 <li key={file.publicId}>
                   <div className="w-full aspect-square rounded-lg ">
@@ -85,21 +91,21 @@ export const ArtistSetView = () => {
           </section>
           <Link
             to={`/aupdate/${id}`}
-            className="w-full  text-center border border-gray-600 rounded-lg py-5 px-10 mb-3 hover:bg-gray-600 group"
+            className="w-full  text-center border border-(--color-text-muted) rounded-lg py-5 px-10 mb-3 hover:bg-(--color-text-muted) group transition-colors duration-300"
           >
-            <p className="text-gray-500 text-xl font-bold group-hover:text-black active:text-black">
+            <p className="text-(--color-text-muted) text-xl font-bold group-hover:text-black active:text-black">
               Modificar conjunto
             </p>
           </Link>
 
           <button
-            className="flex flex-col gap-3 bg-transparent  w-full border border-red-500 rounded-lg py-5 px-10 items-center justify-center hover:bg-red-500 active:bg-red-500 group"
+            className="flex flex-col gap-3 bg-transparent  w-full border border-red-500 rounded-lg py-5 px-10 items-center justify-center hover:bg-red-500 active:bg-red-500 group transition-colors duration-300"
             onClick={deleteMediaSet}
             disabled={deleting}
           >
             <div className="flex flex-row gap-2">
               <svg
-                className="w-6 h-6 text-red-500 group-hover:text-white group-active:text-white"
+                className="w-6 h-6 text-red-500 group-hover:text-(--color-text) group-active:text-(--color-text)"
                 aria-hidden="true"
                 xmlns="http://www.w3.org/2000/svg"
                 width="24"
@@ -114,17 +120,17 @@ export const ArtistSetView = () => {
                 />
               </svg>
 
-              <p className="text-red-500 text-xl font-bold group-hover:text-white group-active:text-white">
+              <p className="text-red-500 text-xl font-bold group-hover:text-(--color-text) group-active:text-(--color-text)">
                 {deleting ? "Eliminando conjunto" : "Eliminar conjunto"}
               </p>
             </div>
           </button>
           <Link
             to={"/adash"}
-            className="flex flex-row gap-2 justify-center py-5"
+            className="flex flex-row gap-2 justify-center py-8"
           >
             <svg
-              className="w-7 h-7 text-gray-400"
+              className="w-7 h-7 text-(--color-text-muted)"
               aria-hidden="true"
               xmlns="http://www.w3.org/2000/svg"
               width="24"
@@ -141,7 +147,9 @@ export const ArtistSetView = () => {
               />
             </svg>
 
-            <p className="text-gray-400 text-xl">Volver a mis conjuntos</p>
+            <p className="text-(--color-text-muted) text-xl">
+              Panel de gestión
+            </p>
           </Link>
         </section>
       )}

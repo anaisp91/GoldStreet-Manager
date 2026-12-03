@@ -3,7 +3,7 @@ import {
   getMediaByID,
   updateMediaSetArtist,
 } from "../services/mediaSetService";
-import { useParams, useNavigate } from "react-router-dom";
+import { useParams, useNavigate, Link } from "react-router-dom";
 import type { UpdateMediaSetArtist, MediaSetDetail } from "../types/mediaSet";
 
 export const UpdateMediaArtist = () => {
@@ -67,16 +67,18 @@ export const UpdateMediaArtist = () => {
       {loading ? (
         <p>Cargando conjunto</p>
       ) : (
-        <section className="bg-black min-h-screen py-14 px-10 flex flex-col gap-3">
-          <p className="text-gray-400 uppercase text-lg">Panel de edición</p>
-          <h2 className="text-blue-600 text-5xl uppercase pt-5 tracking-wider font-extrabold">
+        <section className="bg-(--color-background) min-h-screen py-10 px-10 flex flex-col gap-3">
+          <p className="text-g(--color-text-muted) uppercase text-lg">
+            Panel de edición
+          </p>
+          <h2 className="text-(--color-accent) text-5xl uppercase pt-5 tracking-wide font-(family-name:--font-display) font-medium">
             {mediaSet?.name}
           </h2>
           <form
-            className="w-full max-w-sm px-6 flex flex-col gap-5 my-8"
+            className="w-full max-w-sm px-4 flex flex-col gap-5 my-8 text-(--color-text-muted)"
             onSubmit={handleSubmit}
           >
-            <div className="flex flex-col gap-2 text-white">
+            <div className="flex flex-col gap-2 ">
               <label htmlFor="name">Nombre</label>
               <input
                 type="text"
@@ -85,29 +87,52 @@ export const UpdateMediaArtist = () => {
                 onChange={(e) =>
                   setFormData({ ...formData, name: e.target.value })
                 }
-                className="w-full border border-gray-600 bg-black rounded-md px-4 py-3 text-white "
+                className="w-full border border-(--color-border) bg-(--color-surface) rounded-md px-4 py-3 text-(--color-text) focus:outline-none focus:border-(--color-accent)"
               />
             </div>
-            <div className="flex flex-col gap-2 text-white">
+            <div className="flex flex-col gap-2 ">
               <label htmlFor="description">Descripción</label>
-              <input
-                type="text"
+              <textarea
                 id="description"
                 value={formData.description}
+                rows={7}
                 onChange={(e) =>
                   setFormData({ ...formData, description: e.target.value })
                 }
-                className="w-full border border-gray-600 bg-black rounded-md px-4 py-3 text-white "
-              />
+                className="w-full border border-(--color-border) bg-(--color-surface) rounded-md px-4 py-3 text-(--color-text) focus:outline-none focus:border-(--color-accent) "
+              ></textarea>
             </div>
             <button
-              className="text-gray-500 text-xl font-bold group-hover:text-black active:text-black"
+              className="text-(--color-text-muted) text-xl font-mdium border border-(--color-text-muted) py-3 mt-4 rounded-lg hover:bg-(--color-accent) hover:border-(--color-accent) hover:text-(--color-text) transition-colors duration-300"
               type="submit"
               disabled={updating}
             >
               {updating ? "Guardando cambios..." : "Modificar"}
             </button>
           </form>
+          <Link to={"/adash"} className="flex flex-row gap-2 justify-center ">
+            <svg
+              className="w-7 h-7 text-(--color-text-muted)"
+              aria-hidden="true"
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              fill="none"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke="currentColor"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth="2"
+                d="M5 12h14M5 12l4-4m-4 4 4 4"
+              />
+            </svg>
+
+            <p className="text-(--color-text-muted) text-xl">
+              Panel de gestión
+            </p>
+          </Link>
         </section>
       )}
     </>

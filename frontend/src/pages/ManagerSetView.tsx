@@ -51,9 +51,6 @@ export const ManagerSetView = () => {
             </p>
             {mediaSet.description && (
               <div className="bg-(--color-surface) border border-(--color-border) rounded-lg py-5 px-4 flex flex-col gap-3 mb-5">
-                <p className="text-(--color-text) text-lg w-full ">
-                  Descripción:
-                </p>
                 <p className="text-(--color-text-muted) text-lg w-full">
                   {mediaSet.description}
                 </p>

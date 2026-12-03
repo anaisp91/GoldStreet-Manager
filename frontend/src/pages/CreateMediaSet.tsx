@@ -2,7 +2,7 @@ import { useState } from "react";
 import type { MediaSetFromData } from "../types";
 import { createMediaSet } from "../services/mediaSetService";
 import axios from "axios";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Link } from "react-router-dom";
 
 export const CreateMediaSet = () => {
   const [formData, setFormData] = useState<MediaSetFromData>({
@@ -51,13 +51,14 @@ export const CreateMediaSet = () => {
   };
 
   return (
-    <section className="bg-black min-h-screen flex flex-col items-center py-14 px-10">
-      <h2 className="text-white uppercase text-5xl self-start tracking-wider">
-        <span className="text-blue-600 tracking-wide">Crea</span> tu conjunto
+    <section className="bg-(--color-backgroud) min-h-screen flex flex-col items-center py-10 px-10">
+      <h2 className="text-(--color-text) uppercase text-5xl self-start font-(family-name:--font-display) font-medium tracking-wide">
+        <span className="text-(--color-accent) tracking-wide">Crea</span> tu
+        colección
       </h2>
 
       <form
-        className="flex flex-col w-full py-7 gap-5 max-w-sm my-8 text-gray-400"
+        className="flex flex-col w-full py-2 gap-5 max-w-sm my-8 text-(--color-text-muted)"
         onSubmit={handleSubmit}
       >
         <div className="flex flex-col gap-2">
@@ -68,7 +69,7 @@ export const CreateMediaSet = () => {
             value={formData.name}
             onChange={(e) => setFormData({ ...formData, name: e.target.value })}
             required
-            className="w-full border border-gray-600 bg-black rounded-md px-4 py-3 text-white "
+            className="w-full border border-(--color-border) bg-(--color-surface) rounded-md px-4 py-3 text-(--color-text) focus:outline-none focus:border-(--color-accent)"
           />
         </div>
         <div className="flex flex-col gap-2">
@@ -82,7 +83,7 @@ export const CreateMediaSet = () => {
             rows={6}
             cols={8}
             placeholder=" Añade info extra para el manager..."
-            className="w-full border border-gray-600 bg-black rounded-md px-4 py-3 text-white "
+            className="w-full border border-(--color-border) bg-(--color-surface) rounded-md px-4 py-3 text-(--color-text) focus:outline-none focus:border-(--color-accent)"
           ></textarea>
         </div>
         <div className="flex flex-col gap-2">
@@ -98,12 +99,33 @@ export const CreateMediaSet = () => {
         </div>
         <button
           type="submit"
-          className="bg-blue-600 py-3 rounded-md text-white uppercase mt-4 border border-transparent hover:bg-transparent active:bg-transparent  hover:border-blue-600 active:border-blue-600 active:scale-95 transition-colors duration-300"
+          className="bg-(--color-accent) py-3 rounded-md text-(--color-text) uppercase mt-4 border border-transparent hover:bg-transparent active:bg-transparent  hover:border-(--color-accent) active:border-(--color-accent) active:scale-95 transition-colors duration-300"
         >
           {loading ? "Creando MediaSet" : "Crear"}
           {error && <p>{error}</p>}
         </button>
       </form>
+      <Link to={"/adash"} className="flex flex-row gap-2 justify-center py-3">
+        <svg
+          className="w-7 h-7 text-gray-400"
+          aria-hidden="true"
+          xmlns="http://www.w3.org/2000/svg"
+          width="24"
+          height="24"
+          fill="none"
+          viewBox="0 0 24 24"
+        >
+          <path
+            stroke="currentColor"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            strokeWidth="2"
+            d="M5 12h14M5 12l4-4m-4 4 4 4"
+          />
+        </svg>
+
+        <p className="text-gray-400 text-xl">Panel de gestión</p>
+      </Link>
     </section>
   );
 };

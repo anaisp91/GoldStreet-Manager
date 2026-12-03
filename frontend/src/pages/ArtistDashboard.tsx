@@ -36,18 +36,22 @@ export const ArtistDashboard = () => {
   }, [user]);
 
   return (
-    <section className="bg-black min-h-screen flex flex-col gap-3 py-14 px-10">
-      <p className="text-gray-500 text-xl">Espacio del artista</p>
-      <h2 className="text-white uppercase text-5xl tracking-wider p-1">
-        Hola, <span className="text-blue-600">{user?.name}</span>
+    <section className="bg-(--color-background) min-h-screen flex flex-col gap-3 py-10 px-10">
+      <p className="text-(--color-text-muted) text-xl uppercase">
+        Panel de gestión
+      </p>
+      <h2 className="text-(--color-text) font-(family-name:--font-display) uppercase text-5xl tracking-wide font-medium p-1">
+        Hola, <span className="text-(--color-accent)">{user?.name}</span>
       </h2>
-      <p className=" text-gray-500 text-lg">
-        Organiza tu conjuntos y ten tus fotografías listas para compartir.
+      <p className=" text-(--color-text-muted) text-lg">
+        Organiza tus colecciones y compartelas.
       </p>
       {loading && <p>Cargando conjuntos</p>}
-      {error && <p>{error}</p>}
+      {error && <p className="text-center">{error}</p>}
       {!loading && !error && mediaSets?.length === 0 && (
-        <p>Crea tu primer conjunto</p>
+        <p className="text-center text-(--color-text)">
+          Crea tu primera colección
+        </p>
       )}
       {!loading && !error && mediaSets && mediaSets.length > 0 && (
         <SetsSummary total={mediaSets.length} title="Tus conjuntos" />
@@ -55,12 +59,12 @@ export const ArtistDashboard = () => {
 
       <Link
         to={"/create"}
-        className="bg-blue-600 w-full max-w-sm py-3 text-center text-white rounded-md text-lg mt-2"
+        className="bg-(--color-accent) w-full max-w-sm py-3 text-center text-(--color-text) rounded-md text-xl mt-2"
       >
         Crear conjunto
       </Link>
       <section className="py-7">
-        <p className="text-white text-xl font-bold tracking-wide">
+        <p className="text-(--color-text) text-xl font-bold tracking-wide">
           Mis conjuntos
         </p>
         <div>

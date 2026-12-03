@@ -22,9 +22,9 @@ export const SetsSummary = ({ total, title }: SetsSummaryProps) => {
         />
       </svg>
 
-      <div className="flex  items-center">
+      <div className="flex gap-8 items-center">
         <p className="text-(--color-text-muted) uppercase text-lg">{title}</p>
-        <p className="text-(--color-text) text-xl font-bold">{total} </p>
+        <p className="text-(--color-text-muted) text-xl font-bold">{total} </p>
       </div>
     </div>
   );
