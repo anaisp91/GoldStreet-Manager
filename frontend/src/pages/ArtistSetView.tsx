@@ -32,6 +32,14 @@ export const ArtistSetView = () => {
     fetchMediaSet();
   }, [id]);
 
+  const formattedDate = mediaSet
+    ? new Date(mediaSet.createdAt).toLocaleDateString("es-ES", {
+        day: "2-digit",
+        month: "2-digit",
+        year: "numeric",
+      })
+    : "";
+
   const deleteMediaSet = async () => {
     setError(null);
     setDeleting(true);
@@ -56,7 +64,7 @@ export const ArtistSetView = () => {
       {error && <p>{error}</p>}
 
       {!loading && !error && mediaSet && (
-        <section className="bg-black min-h-screen py-14 px-10 flex flex-col gap-3">
+        <section className="bg-(--color-background) min-h-screen py-10 px-10 flex flex-col gap-3">
           <p className="text-(--color-text-muted) uppercase text-lg">
             Panel de colección
           </p>
@@ -64,10 +72,10 @@ export const ArtistSetView = () => {
             {mediaSet?.name}
           </h2>
           <p className="text-(--color-text-muted) text-lg">
-            Creado el {mediaSet?.createdAt}
+            Creado el {formattedDate}
           </p>
           {mediaSet.description && (
-            <p className="text-(--color-text-muted) text-lg pt-6">
+            <p className="text-(--color-text) text-lg pt-6">
               {mediaSet?.description}
             </p>
           )}

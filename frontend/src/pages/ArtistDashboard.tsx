@@ -46,7 +46,7 @@ export const ArtistDashboard = () => {
       <p className=" text-(--color-text-muted) text-lg">
         Organiza tus colecciones y compartelas.
       </p>
-      {loading && <p>Cargando conjuntos</p>}
+      {loading && <p>Cargando colecciones</p>}
       {error && <p className="text-center">{error}</p>}
       {!loading && !error && mediaSets?.length === 0 && (
         <p className="text-center text-(--color-text)">
@@ -54,14 +54,14 @@ export const ArtistDashboard = () => {
         </p>
       )}
       {!loading && !error && mediaSets && mediaSets.length > 0 && (
-        <SetsSummary total={mediaSets.length} title="Tus conjuntos" />
+        <SetsSummary total={mediaSets.length} title="Tus colecciones" />
       )}
 
       <Link
         to={"/create"}
-        className="bg-(--color-accent) w-full max-w-sm py-3 text-center text-(--color-text) rounded-md text-xl mt-2"
+        className="bg-(--color-accent) w-full max-w-sm py-3 text-center text-(--color-text) rounded-md text-xl mt-2 border border-(--color-accent) hover:bg-transparent transition-colors duration-300"
       >
-        Crear conjunto
+        Crear colección
       </Link>
       <section className="py-7">
         <p className="text-(--color-text) text-xl font-bold tracking-wide">

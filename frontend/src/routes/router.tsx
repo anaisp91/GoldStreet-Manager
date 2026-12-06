@@ -18,6 +18,7 @@ import {
   ManagerLayout,
   ArtistLayout,
 } from "../layouts";
+import { UpdateManager } from "../pages/UpdateManager";
 
 export const router = createBrowserRouter([
   {
@@ -58,6 +59,10 @@ export const router = createBrowserRouter([
           {
             path: "/mset/:id",
             element: <ManagerSetView />,
+          },
+          {
+            path: "/update",
+            element: <UpdateManager />,
           },
         ],
       },

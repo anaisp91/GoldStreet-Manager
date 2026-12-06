@@ -5,6 +5,7 @@ import type {
   AuthResponse,
   LoginData,
   GetMeResponse,
+  UpdateData,
 } from "../types/auth";
 
 export const registerUser = async (body: RegisterData): Promise<User> => {
@@ -19,5 +20,10 @@ export const loginUser = async (body: LoginData): Promise<AuthResponse> => {
 
 export const getMe = async (): Promise<User> => {
   const response = await api.get<GetMeResponse>("/auth/me");
+  return response.data.user;
+};
+
+export const updateMe = async (body: UpdateData): Promise<User> => {
+  const response = await api.put<GetMeResponse>("/auth/me", body);
   return response.data.user;
 };

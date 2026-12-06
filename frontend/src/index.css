@@ -1,27 +1,23 @@
-@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap");
 
 @import "tailwindcss";
 
 :root {
   /* TIPOGRAFÍAS */
-  --font-display: "Fraunces", serif;
-  --font-body: "Inter", sans-serif;
+  --font-display: "Barlow Condensed", sans-serif;
+  --font-body: "Space Grotesk", sans-serif;
 
-  /* FONDOS */
-  --color-background: rgb(23 22 21);
-  --color-surface: rgb(37 34 32);
-  --color-surface-raised: rgb(48 44 41);
+  --color-background: #17191f;
+  --color-surface: #252a35;
+  --color-surface-raised: #343f53;
 
-  /* ACENTOS */
-  --color-accent: rgb(196 119 91);
-  --color-accent-light: rgb(217 161 138);
+  --color-accent: #416fe1;
+  --color-accent-light: #91aeff;
 
-  /* TEXTOS */
-  --color-text: rgb(241 236 229);
-  --color-text-muted: rgb(183 174 165);
+  --color-text: #f1ece5;
+  --color-text-muted: #b7c0cd;
 
-  /* BORDES */
-  --color-border: rgb(73 66 60);
+  --color-border: #48515f;
 }
 
 body {

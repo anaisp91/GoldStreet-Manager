@@ -2,6 +2,7 @@ import { Outlet, Navigate } from "react-router-dom";
 import { PrivateHeader } from "../components";
 import { useContext } from "react";
 import { AuthContext } from "../contexts/AuthContext";
+import { ScrollToTop } from "../components/ScrollToTop";
 
 export const PrivateLayout = () => {
   const context = useContext(AuthContext);
@@ -19,6 +20,7 @@ export const PrivateLayout = () => {
         <Navigate to={"/login"} />
       ) : (
         <>
+          <ScrollToTop />
           <PrivateHeader />
           <Outlet />
         </>

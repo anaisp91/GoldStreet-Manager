@@ -14,6 +14,12 @@ export const MediaSet = ({
   id,
   to,
 }: MediaSetProps) => {
+  const formattedDate = new Date(createdAt).toLocaleDateString("es-ES", {
+    day: "2-digit",
+    month: "2-digit",
+    year: "numeric",
+  });
+
   return (
     <li
       key={id}
@@ -40,10 +46,13 @@ export const MediaSet = ({
               />
             </svg>
             <div className="flex flex-col ">
-              <p className="font-semibold text-lg text-(--color-text) font-(family-name:--font-display) uppercase">
+              <p
+                className="font-medium
+               text-lg text-(--color-text)  uppercase"
+              >
                 {name}
               </p>
-              <p className="text-(--color-text-muted)">{createdAt}</p>
+              <p className="text-(--color-text-muted)">{formattedDate}</p>
               {photoTotal === 1 && (
                 <p className="text-(--color-text-muted">{photoTotal} Foto</p>
               )}

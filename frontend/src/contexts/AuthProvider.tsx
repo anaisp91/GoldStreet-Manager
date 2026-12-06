@@ -3,6 +3,7 @@ import type { User, LoginData } from "../types/auth";
 import { loginUser, getMe } from "../services/authService";
 import { AuthContext } from "./AuthContext";
 import axios from "axios";
+
 export interface AuthProviderProps {
   children: ReactNode;
 }
@@ -18,6 +19,11 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
     setToken(null);
     setLoading(false);
     localStorage.removeItem("token");
+  };
+
+  const refreshUser = async (): Promise<void> => {
+    const updatedUser = await getMe();
+    setUser(updatedUser);
   };
 
   useEffect(() => {
@@ -57,7 +63,9 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
     }
   };
   return (
-    <AuthContext.Provider value={{ user, token, loading, login, logout }}>
+    <AuthContext.Provider
+      value={{ user, token, loading, login, logout, refreshUser }}
+    >
       {children}
     </AuthContext.Provider>
   );

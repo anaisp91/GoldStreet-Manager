@@ -77,6 +77,18 @@ export const Mdashboard = () => {
             <ArtistCard key={artist.id} name={artist.name} id={artist.id} />
           ))}
       </ul>
+      <div className="flex  justify-between px-5">
+        <Link to={"/update"}>
+          <p className=" py-8 hover:text-(--color-text-muted)">
+            Actualizar cuenta
+          </p>
+        </Link>
+        <button type="button">
+          <p className="py-8 text-(--color-text) hover:text-red-500 action:text-red-500 transition-colors duration-300">
+            Eliminar cuenta
+          </p>
+        </button>
+      </div>
     </section>
   );
 };
