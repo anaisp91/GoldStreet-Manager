@@ -101,7 +101,8 @@ export const ManagerArtistView = () => {
         </div>
       </div>
       <Link
-        to={""}
+        to={`/updateartist/${artistId}`}
+        state={{ artist }}
         className="flex flex-row gap-2 justify-center bg-(--color-accent) border  border-(--color-accent) py-3 rounded-lg hover:bg-transparent transition-colors duration-300"
       >
         <p className="text-(--color-text-muted) text-lg ">Actualizar Artista</p>

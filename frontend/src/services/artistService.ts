@@ -1,4 +1,4 @@
-import type { RegisterData } from "../types/auth";
+import type { RegisterData, UpdateData } from "../types/auth";
 import { api } from "./api";
 
 export const getArtists = async () => {
@@ -13,5 +13,10 @@ export const getArtistById = async (id: string) => {
 
 export const createArtist = async (body: RegisterData) => {
   const response = await api.post("/users", body);
+  return response.data;
+};
+
+export const updateArtist = async (artistId: string, body: UpdateData) => {
+  const response = await api.put(`/users/${artistId}`, body);
   return response.data;
 };

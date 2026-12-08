@@ -19,6 +19,7 @@ import {
   ArtistLayout,
 } from "../layouts";
 import { UpdateManager } from "../pages/UpdateManager";
+import { UpdateArtist } from "../pages/UpdateArtist";
 
 export const router = createBrowserRouter([
   {
@@ -63,6 +64,10 @@ export const router = createBrowserRouter([
           {
             path: "/update",
             element: <UpdateManager />,
+          },
+          {
+            path: "/updateartist/:artistId",
+            element: <UpdateArtist />,
           },
         ],
       },
