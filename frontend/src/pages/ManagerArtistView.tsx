@@ -100,10 +100,17 @@ export const ManagerArtistView = () => {
           )}
         </div>
       </div>
+      <Link
+        to={""}
+        className="flex flex-row gap-2 justify-center bg-(--color-accent) border  border-(--color-accent) py-3 rounded-lg hover:bg-transparent transition-colors duration-300"
+      >
+        <p className="text-(--color-text-muted) text-lg ">Actualizar Artista</p>
+      </Link>
       <SetsSummary
         title="Colecciones disponibles"
         total={mediaSets?.length ?? 0}
       />
+
       <section className="py-7">
         {errorMedia && <p>{errorMedia}</p>}
 

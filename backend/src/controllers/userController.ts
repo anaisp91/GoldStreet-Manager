@@ -105,6 +105,52 @@ export const updateUser = async (req: Request, res: Response) => {
     if (role !== "manager" || !managerId) {
       return res.status(403).json({ message: "Credenciales invalidas" });
     }
+    if (Object.keys(req.body).length === 0) {
+      return res.status(400).json({ message: "No hay cambios que actualizar" });
+    }
+
+    if (
+      (name !== undefined && typeof name !== "string") ||
+      (email !== undefined && typeof email !== "string") ||
+      (password !== undefined && typeof password !== "string")
+    ) {
+      return res.status(400).json({ message: "Datos inválidos" });
+    }
+
+    const normalizedName = name !== undefined ? name.trim() : undefined;
+    if (normalizedName !== undefined && !normalizedName) {
+      return res
+        .status(400)
+        .json({ message: "El nomrbre no puede estar vacío" });
+    }
+    const normalizedEmail =
+      email !== undefined ? email.trim().toLowerCase() : undefined;
+    if (normalizedEmail !== undefined && !normalizedEmail) {
+      return res.status(400).json({ message: "El email no puede estar vacío" });
+    }
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (normalizedEmail !== undefined && !emailRegex.test(normalizedEmail)) {
+      return res.status(400).json({ message: "Formato de email inválido" });
+    }
+    if (password !== undefined && password.length < 6) {
+      return res
+        .status(400)
+        .json({ message: "La contraseña debe tener mínimo 6 caracteres" });
+    }
+
+    if (!userId) {
+      return res.status(400).json({ message: "Credenciales invalidas" });
+    }
+
+    if (normalizedEmail !== undefined) {
+      const existingUser = await User.findOne({
+        email: normalizedEmail,
+        _id: { $ne: userId },
+      });
+      if (existingUser) {
+        return res.status(409).json({ message: "Email no disponible" });
+      }
+    }
 
     const updateObj: {
       name?: string;
@@ -112,8 +158,8 @@ export const updateUser = async (req: Request, res: Response) => {
       password?: string;
     } = {};
 
-    if (name) updateObj.name = name;
-    if (email) updateObj.email = email;
+    if (normalizedName) updateObj.name = normalizedName;
+    if (normalizedEmail) updateObj.email = normalizedEmail;
     if (password) {
       const saltRounds = Number.parseInt(
         String(process.env.BCRYPT_SALT_ROUNDS ?? 10),
