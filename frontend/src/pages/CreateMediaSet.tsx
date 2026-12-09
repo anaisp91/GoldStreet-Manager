@@ -19,9 +19,13 @@ export const CreateMediaSet = () => {
     const files = e.target.files;
     if (files) {
       const filesArray = Array.from(files);
-      setFormData((prev) => ({ ...prev, files: filesArray }));
+      setFormData((prev) => ({
+        ...prev,
+        files: [...prev.files, ...filesArray],
+      }));
     }
   };
+  console.log("SET FORM DATA", formData);
 
   const handleSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -53,12 +57,12 @@ export const CreateMediaSet = () => {
   return (
     <section className="bg-(--color-backgroud) min-h-screen flex flex-col items-center py-10 px-10">
       <h2 className="text-(--color-text) uppercase text-5xl self-start font-(family-name:--font-display) font-medium tracking-wide">
-        <span className="text-(--color-accent) tracking-wide">Crea</span> tu
-        colección
+        <span className="text-(--color-accent) tracking-wide">Crea</span>
+        <br /> tu colección
       </h2>
 
       <form
-        className="flex flex-col w-full py-2 gap-5 max-w-sm my-8 text-(--color-text-muted)"
+        className="flex flex-col w-full py-2 gap-5 max-w-sm my-8 text-(--color-text-muted) text-lg"
         onSubmit={handleSubmit}
       >
         <div className="flex flex-col gap-2">
@@ -86,8 +90,16 @@ export const CreateMediaSet = () => {
             className="w-full border border-(--color-border) bg-(--color-surface) rounded-md px-4 py-3 text-(--color-text) focus:outline-none focus:border-(--color-accent)"
           ></textarea>
         </div>
-        <div className="flex flex-col gap-2">
+        <div className="flex flex-col gap-3">
           <label htmlFor="file">Añade tus fotografías</label>
+
+          <label
+            htmlFor="file"
+            className="cursor-pointer border border-(--color-accent) rounded-lg px-4 py-3 text-center hover:bg-(--color-accent)/10 transition-colors"
+          >
+            + Seleccionar fotografías
+          </label>
+
           <input
             type="file"
             id="file"
@@ -95,8 +107,22 @@ export const CreateMediaSet = () => {
             accept="image/jpeg, image/png, image/webp"
             multiple
             required
+            className="hidden"
           />
         </div>
+        {formData.files.length > 0 && (
+          <div className="flex flex-col gap-2 mt-3">
+            <p className="text-(--color-text)">
+              Fotografías seleccionadas ({formData.files.length})
+            </p>
+
+            {formData.files.map((file, index) => (
+              <p key={`${file.name}-${index}`} className="text-sm">
+                {file.name}
+              </p>
+            ))}
+          </div>
+        )}
         <button
           type="submit"
           className="bg-(--color-accent) py-3 rounded-md text-(--color-text) uppercase mt-4 border border-transparent hover:bg-transparent active:bg-transparent  hover:border-(--color-accent) active:border-(--color-accent) active:scale-95 transition-colors duration-300"

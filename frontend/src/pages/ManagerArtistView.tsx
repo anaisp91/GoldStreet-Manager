@@ -94,7 +94,7 @@ export const ManagerArtistView = () => {
 
         <div>
           {!loadingArtist && !errorArtist && artist && (
-            <h2 className="text-(--color-accent) text-4xl font-(family-name:--font-display)">
+            <h2 className="text-(--color-accent) text-5xl font-(family-name:--font-display)">
               {artist.name}
             </h2>
           )}
@@ -105,7 +105,7 @@ export const ManagerArtistView = () => {
         state={{ artist }}
         className="flex flex-row gap-2 justify-center bg-(--color-accent) border  border-(--color-accent) py-3 rounded-lg hover:bg-transparent transition-colors duration-300"
       >
-        <p className="text-(--color-text-muted) text-lg ">Actualizar Artista</p>
+        <p className="text-(--color-text) text-xl ">Actualizar Artista</p>
       </Link>
       <SetsSummary
         title="Colecciones disponibles"

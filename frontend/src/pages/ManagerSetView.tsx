@@ -30,6 +30,14 @@ export const ManagerSetView = () => {
     fetchMediaSet();
   }, [id]);
 
+  const fomatedDate = mediaSet?.createdAt
+    ? new Date(mediaSet.createdAt).toLocaleDateString("es-ES", {
+        day: "2-digit",
+        month: "2-digit",
+        year: "numeric",
+      })
+    : "";
+
   return (
     <>
       {loading && (
@@ -42,12 +50,12 @@ export const ManagerSetView = () => {
             <p className="text-(--color-text-muted) uppercase text-lg">
               Panel de colección
             </p>
-            <h2 className="text-(--color-text) text-4xl font-(family-name:--font-display) uppercase tracking-wider pt-4 pb-2">
-              Colección{" "}
+            <h2 className="text-(--color-text) text-5xl font-(family-name:--font-display) uppercase tracking-wider pt-4 pb-2">
+              Colección <br />
               <span className="text-(--color-accent)">{mediaSet.name}</span>
             </h2>
             <p className="text-(--color-text-muted) text-xl pb-5">
-              Creado el {mediaSet.createdAt}
+              Creado el {fomatedDate}
             </p>
             {mediaSet.description && (
               <div className="bg-(--color-surface) border border-(--color-border) rounded-lg py-5 px-4 flex flex-col gap-3 mb-5">
