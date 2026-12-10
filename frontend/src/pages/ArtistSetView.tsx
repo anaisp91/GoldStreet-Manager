@@ -65,7 +65,7 @@ export const ArtistSetView = () => {
 
       {!loading && !error && mediaSet && (
         <section className="bg-(--color-background) min-h-screen py-10 px-10 flex flex-col gap-3">
-          <p className="text-(--color-text-muted) uppercase text-lg">
+          <p className="text-(--color-text-muted) uppercase text-xl">
             Panel de colección
           </p>
           <h2 className="text-(--color-accent) text-5xl uppercase py-4 tracking-wide font-(family-name:--font-display) font-medium">

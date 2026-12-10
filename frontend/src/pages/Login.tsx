@@ -48,20 +48,20 @@ export const Login = () => {
   return (
     <>
       <header className="bg-(--color-background) py-4  flex flex-row px-10  items-center">
-        <p className="text-(--color-accent) font-(family-name:--font-display) uppercase tracking-widest text-2xl">
+        <p className="text-(--color-accent) font-(family-name:--font-display) uppercase tracking-widest text-3xl">
           Traça
         </p>
       </header>
       <main className="min-h-screen bg-(--color-background) text-(--color-text-muted) flex flex-col py-10 items-center">
-        <h1 className="pb-10 text-5xl text-(--color-text) uppercase tracking-wider font-(family-name:--font-display) font-medium">
+        <h1 className="pb-10 text-6xl text-(--color-text) uppercase tracking-wider font-(family-name:--font-display) font-medium">
           Login
         </h1>
-        <p className="px-10 text-center text-(--color-text-muted)">
+        <p className="px-10 text-center text-(--color-text-muted) text-lg">
           <span className="text-(--color-accent) ">Inicia sesión </span>y
           empieza a compartir.
         </p>
         <form
-          className="w-full max-w-sm px-6 flex flex-col gap-5 my-12"
+          className="w-full max-w-sm px-6 flex flex-col gap-5 my-10"
           onSubmit={handleSubmit}
         >
           <div className="flex flex-col gap-2">

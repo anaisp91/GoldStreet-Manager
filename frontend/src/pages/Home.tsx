@@ -9,7 +9,7 @@ export const Home = () => {
   return (
     <>
       <header className="bg-(--color-background) py-4 text-gray-400 flex flex-row justify-between px-10 items-center">
-        <p className="text-(--color-accent) uppercase tracking-widest text-2xl font-(family-name:--font-display) ">
+        <p className="text-(--color-accent) uppercase tracking-widest text-3xl font-(family-name:--font-display) ">
           traça
         </p>
         <Link
@@ -19,7 +19,7 @@ export const Home = () => {
           Login
         </Link>
       </header>
-      <main className="bg-(--color-background) min-h-screen py-10 px-5 flex flex-col items-start gap-6">
+      <main className="bg-(--color-background) min-h-screen py-10 px-10 flex flex-col items-start gap-6">
         <h1 className="text-(--color-text) font-(family-name:--font-display) text-5xl uppercase tracking-wide pt-4 pb-6 font-medium leading-none">
           Tus fotografías, listas para{" "}
           <span className="text-(--color-accent)">compartir</span>

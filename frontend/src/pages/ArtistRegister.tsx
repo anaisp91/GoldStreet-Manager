@@ -30,13 +30,13 @@ export const ArtistRegister = () => {
   };
   return (
     <section className="bg-(--color-background) min-h-screen flex flex-col items-center py-10 px-10">
-      <h2 className="text-(--color-text) font-(family-name:--font-display) uppercase text-5xl self-start tracking-wide">
+      <h2 className="text-(--color-text) font-(family-name:--font-display) uppercase text-6xl self-start tracking-wide">
         Registro
         <br />
         de <span className="text-(--color-accent)  tracking-wide">Artista</span>
       </h2>
       <form
-        className="flex flex-col w-full py-10 gap-5 max-w-sm my-8 text-(--color-text-muted)"
+        className="flex flex-col w-full py-5 gap-5 max-w-sm my-8 text-(--color-text-muted)"
         onSubmit={handleSubmit}
       >
         <div className="flex flex-col gap-2">

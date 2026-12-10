@@ -52,10 +52,10 @@ export const UpdateArtist = () => {
 
   return (
     <section className="py-10 bg-(--color-background) px-10 min-h-screen">
-      <p className="text-(--color-text-muted) uppercase text-lg mb-5">
+      <p className="text-(--color-text-muted) uppercase text-xl mb-5">
         Panel de actualización
       </p>
-      <h2 className="text-5xl  uppercase font-(family-name:--font-display) tracking-wide font-medium">
+      <h2 className="text-6xl  uppercase font-(family-name:--font-display) tracking-wide font-medium">
         <span className="text-(--color-accent)">Actualiza</span>
         <br />
         los datos

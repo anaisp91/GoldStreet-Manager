@@ -27,3 +27,8 @@ export const updateMe = async (body: UpdateData): Promise<User> => {
   const response = await api.put<GetMeResponse>("/auth/me", body);
   return response.data.user;
 };
+
+export const deleteMe = async () => {
+  const response = await api.delete(`/auth/me`);
+  return response.data;
+};

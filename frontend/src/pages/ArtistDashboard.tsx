@@ -40,7 +40,7 @@ export const ArtistDashboard = () => {
       <p className="text-(--color-text-muted) text-xl uppercase">
         Panel de gestión
       </p>
-      <h2 className="text-(--color-text) font-(family-name:--font-display) uppercase text-5xl tracking-wide font-medium p-1">
+      <h2 className="text-(--color-text) font-(family-name:--font-display) uppercase text-6xl tracking-wide font-medium py-5">
         Hola, <span className="text-(--color-accent)">{user?.name}</span>
       </h2>
       <p className=" text-(--color-text-muted) text-lg">
@@ -48,23 +48,19 @@ export const ArtistDashboard = () => {
       </p>
       {loading && <p>Cargando colecciones</p>}
       {error && <p className="text-center">{error}</p>}
-      {!loading && !error && mediaSets?.length === 0 && (
-        <p className="text-center text-(--color-text)">
-          Crea tu primera colección
-        </p>
-      )}
+
       {!loading && !error && mediaSets && mediaSets.length > 0 && (
         <SetsSummary total={mediaSets.length} title="Tus colecciones" />
       )}
 
       <Link
         to={"/create"}
-        className="bg-(--color-accent) w-full max-w-sm py-3 text-center text-(--color-text) rounded-md text-xl mt-2 border border-(--color-accent) hover:bg-transparent transition-colors duration-300"
+        className="bg-(--color-accent) w-full max-w-sm py-3 text-center text-(--color-text) rounded-md text-xl my-5 uppercase border border-(--color-accent) hover:bg-transparent transition-colors duration-300"
       >
         Crear colección
       </Link>
       <section className="py-7">
-        <p className="text-(--color-text) text-xl font-bold tracking-wide">
+        <p className="text-(--color-text) text-xl font-medium tracking-wide uppercase">
           Mis conjuntos
         </p>
         <div>

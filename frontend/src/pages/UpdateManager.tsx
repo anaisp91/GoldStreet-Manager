@@ -49,10 +49,10 @@ export const UpdateManager = () => {
 
   return (
     <section className="min-h-screen py-10 px-10 bg-(--color-background)">
-      <p className="text-(--color-text-muted) uppercase text-lg mb-5">
+      <p className="text-(--color-text-muted) uppercase text-xl mb-5">
         Panel de actualizacion
       </p>
-      <h2 className="text-5xl text-(--color-text) uppercase font-(family-name:--font-display)">
+      <h2 className="text-6xl text-(--color-text) uppercase font-(family-name:--font-display)">
         <span className="text-(--color-accent)"> Actualiza</span>
         <br /> los campos
       </h2>
@@ -153,7 +153,7 @@ export const UpdateManager = () => {
           {updating ? "Actualizando..." : "Actualizar"}
         </button>
       </form>
-      <Link to={"/mdash"} className="flex flex-row gap-2 justify-center ">
+      <Link to={"/mdash"} className="flex flex-row gap-2 justify-center py-10">
         <svg
           className="w-7 h-7 text-(--color-text-muted)"
           aria-hidden="true"
@@ -172,7 +172,7 @@ export const UpdateManager = () => {
           />
         </svg>
 
-        <p className="text-(--color-text-muted) text-xl">Panel de gestión</p>
+        <p className="text-(--color-text-muted) text-xl ">Panel de gestión</p>
       </Link>
     </section>
   );

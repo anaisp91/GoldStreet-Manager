@@ -41,19 +41,18 @@ export const Register = () => {
   return (
     <>
       <header className="bg-(--color-background) py-4 text-(--color-accent) flex flex-row px-10  items-center">
-        <p className="text-(--color-accent) font-(family-name:--font-display) uppercase tracking-widest text-2xl">
+        <p className="text-(--color-accent) font-(family-name:--font-display) uppercase tracking-widest text-3xl">
           Traça
         </p>
       </header>
-      <main className="min-h-screen bg-(--color-background) text-(--color-text-muted) flex flex-col py-20 items-center">
-        <h1 className="pb-10 text-5xl text-(--color-text) font-(family-name:--font-display) uppercase tracking-wide font-medium">
+      <main className="min-h-screen bg-(--color-background) text-(--color-text-muted) flex flex-col py-10 items-center">
+        <h1 className="pb-10 text-6xl text-(--color-text) font-(family-name:--font-display) uppercase tracking-wide font-medium">
           Registro
         </h1>
         <p className="px-10 text-center text-lg">
-          <span className="text-(--color-accent) ">
-            ¿Gestionas un estudio de tatuajes?{" "}
-          </span>
-          Regístrate para centralizar las fotografías de tu equipo.
+          ¿Gestionas un estudio de tatuajes? Regístrate para centralizar las
+          <span className="text-(--color-accent)"> fotografías </span> de tu
+          equipo.
         </p>
         <form
           className="w-full max-w-sm px-6 flex flex-col gap-5 my-8 "

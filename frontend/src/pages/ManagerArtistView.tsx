@@ -98,12 +98,12 @@ export const ManagerArtistView = () => {
       {errorArtist && (
         <p className="text-(--color-text) text-lg text-center">{errorArtist}</p>
       )}
-      <p className="text-(--color-text-muted) text-lg uppercase">
+      <p className="text-(--color-text-muted) text-xl uppercase">
         Panel de artista
       </p>
-      <div className="flex flex-row gap-6 px-2 my-3 items-center">
+      <div className="flex flex-row gap-5 px-2 my-3 items-center">
         <svg
-          className="w-10 h-10 text-(--color-accent)"
+          className="w-12 h-12 text-(--color-accent)"
           aria-hidden="true"
           xmlns="http://www.w3.org/2000/svg"
           width="24"
@@ -120,7 +120,7 @@ export const ManagerArtistView = () => {
 
         <div>
           {!loadingArtist && !errorArtist && artist && (
-            <h2 className="text-(--color-accent) text-5xl font-(family-name:--font-display)">
+            <h2 className="text-(--color-accent) text-5xl uppercase font-(family-name:--font-display) py-5">
               {artist.name}
             </h2>
           )}
@@ -144,7 +144,7 @@ export const ManagerArtistView = () => {
         {loadingMedia && <p>Cargando colecciones</p>}
         {!loadingMedia && !errorMedia && mediaSets && (
           <>
-            <p className="text-(--color-text) text-xl font-bold">
+            <p className="text-(--color-text) text-xl font-medium uppercase pb-15">
               Sus colecciones
             </p>
             <ul>
@@ -162,34 +162,37 @@ export const ManagerArtistView = () => {
           </>
         )}
       </section>
-      <Link to={"/mdash"} className="flex flex-row gap-2 justify-center py-2">
-        <svg
-          className="w-7 h-7 text-(--color-text-muted)"
-          aria-hidden="true"
-          xmlns="http://www.w3.org/2000/svg"
-          width="24"
-          height="24"
-          fill="none"
-          viewBox="0 0 24 24"
+      <div className="flex justify-between items-center">
+        <Link to={"/mdash"} className="flex flex-row gap-2 justify-center py-2">
+          <svg
+            className="w-7 h-7 text-(--color-text-muted)"
+            aria-hidden="true"
+            xmlns="http://www.w3.org/2000/svg"
+            width="24"
+            height="24"
+            fill="none"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke="currentColor"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth="2"
+              d="M5 12h14M5 12l4-4m-4 4 4 4"
+            />
+          </svg>
+          <p className="text-(--color-text-muted) text-lg">Panel de gestión</p>
+        </Link>
+        <button
+          className="text-red-400 text-lg py-7"
+          type="button"
+          disabled={deleting}
+          onClick={handleDelete}
         >
-          <path
-            stroke="currentColor"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            strokeWidth="2"
-            d="M5 12h14M5 12l4-4m-4 4 4 4"
-          />
-        </svg>
-        <p className="text-(--color-text-muted) text-lg">Panel de gestión</p>
-      </Link>
-      <button
-        className="text-red-500 text-lg py-7"
-        type="button"
-        disabled={deleting}
-        onClick={handleDelete}
-      >
-        Eliminar artista
-      </button>
+          Eliminar artista
+        </button>
+      </div>
+
       {errorDeleting && (
         <p className="text-center bg-red-500 rounded-lg">{errorDeleting}</p>
       )}
