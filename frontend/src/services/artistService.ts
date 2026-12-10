@@ -20,3 +20,8 @@ export const updateArtist = async (artistId: string, body: UpdateData) => {
   const response = await api.put(`/users/${artistId}`, body);
   return response.data;
 };
+
+export const deleteArtist = async (artistId: string) => {
+  const response = await api.delete(`/users/${artistId}`);
+  return response.data;
+};

@@ -1,18 +1,21 @@
 import { useEffect, useState } from "react";
 import { MediaSet, SetsSummary } from "../components";
-import { useParams, Link } from "react-router-dom";
+import { useParams, Link, useNavigate } from "react-router-dom";
 import type { Artist, MediaSetManagerSummary } from "../types";
-import { getArtistById } from "../services/artistService";
+import { getArtistById, deleteArtist } from "../services/artistService";
 import { getMediaByArtist } from "../services/mediaSetService";
 
 export const ManagerArtistView = () => {
   const { artistId } = useParams();
+  const navigate = useNavigate();
   const [artist, setArtist] = useState<Artist | null>(null);
   const [loadingArtist, setLoadingArtist] = useState<boolean>(false);
   const [errorArtist, setErrorArtist] = useState<string | null>(null);
   const [mediaSets, setMediaSets] = useState<MediaSetManagerSummary[]>();
   const [loadingMedia, setLoadingMedia] = useState<boolean>(true);
   const [errorMedia, setErrorMedia] = useState<string | null>(null);
+  const [deleting, setDeleting] = useState<boolean>(false);
+  const [errorDeleting, setErrorDeleting] = useState<string | null>(null);
 
   useEffect(() => {
     const getArtist = async () => {
@@ -61,6 +64,29 @@ export const ManagerArtistView = () => {
     };
     fetchMediaByArtist();
   }, [artistId]);
+
+  const handleDelete = async () => {
+    if (!artistId) {
+      setErrorDeleting("Artista no disponible");
+      return;
+    }
+    setDeleting(true);
+    setErrorDeleting(null);
+
+    try {
+      const confirmed = window.confirm(
+        "¿Seguro que quieres eliminar este artista? Esta acción no se puede deshacer.",
+      );
+
+      if (!confirmed) return;
+      await deleteArtist(artistId);
+      navigate("/mdash");
+    } catch {
+      setErrorDeleting("Error en la eliminación del artista");
+    } finally {
+      setDeleting(false);
+    }
+  };
 
   return (
     <section className="bg-(--color-background) min-h-screen py-10 px-10 flex flex-col gap-3">
@@ -154,9 +180,19 @@ export const ManagerArtistView = () => {
             d="M5 12h14M5 12l4-4m-4 4 4 4"
           />
         </svg>
-
         <p className="text-(--color-text-muted) text-lg">Panel de gestión</p>
       </Link>
+      <button
+        className="text-red-500 text-lg py-7"
+        type="button"
+        disabled={deleting}
+        onClick={handleDelete}
+      >
+        Eliminar artista
+      </button>
+      {errorDeleting && (
+        <p className="text-center bg-red-500 rounded-lg">{errorDeleting}</p>
+      )}
     </section>
   );
 };

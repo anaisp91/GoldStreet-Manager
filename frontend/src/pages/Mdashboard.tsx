@@ -64,8 +64,7 @@ export const Mdashboard = () => {
       </h3>
       {!loading && !error && artists.length === 0 && (
         <p className="text-(--color-text-muted) text-lg text-center py-4">
-          Aún no tienes artistas,
-          <br /> añadelos pinchando el botón de arriba
+          Aún no tienes artistas registrados
         </p>
       )}
 

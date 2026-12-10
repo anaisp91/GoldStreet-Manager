@@ -1,6 +1,8 @@
 import type { Request, Response } from "express";
 import bcrypt from "bcrypt";
 import { User } from "../models/userModel.js";
+import { MediaSet } from "../models/mediaSetModel.js";
+import { deleteMediaSetFiles } from "../utils/cloudinaryUtils.js";
 
 interface CreateUser {
   name: string;
@@ -195,17 +197,44 @@ export const deleteUser = async (req: Request, res: Response) => {
   try {
     const { id: userId } = req.params;
     const { role, id: managerId } = req.user;
+
     if (role !== "manager" || !managerId) {
       return res.status(403).json({ message: "Credenciales invalidas" });
     }
-    const user = await User.findOneAndDelete({
+
+    const user = await User.findOne({
       _id: userId,
       managerId: managerId,
     });
+
     if (!user) {
       return res.status(404).json({ message: "Usuario no encontrado" });
     }
-    return res.status(200).json({ message: "Usuario borrado correctamente" });
+
+    const mediaSets = await MediaSet.find({ artistId: user._id });
+
+    const results = await Promise.all(
+      mediaSets.map((mediaSet) => deleteMediaSetFiles(mediaSet)),
+    );
+
+    if (!results.every((result) => result === true)) {
+      return res.status(500).json({
+        message: "Error al eliminar las imágenes de Cloudinary",
+      });
+    }
+
+    // 5. Eliminamos las colecciones de MongoDB.
+    await MediaSet.deleteMany({ artistId: user._id });
+
+    // 6. Eliminamos al artista.
+    await User.findOneAndDelete({
+      _id: userId,
+      managerId: managerId,
+    });
+
+    return res.status(200).json({
+      message: "Usuario borrado correctamente",
+    });
   } catch (error) {
     return res.status(500).json({ message: "Error en la petición" });
   }
