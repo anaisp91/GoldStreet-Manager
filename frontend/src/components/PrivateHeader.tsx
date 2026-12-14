@@ -46,8 +46,8 @@ export const PrivateHeader = () => {
             <nav>
               <ul className="flex flex-col items-end pr-10">
                 <li className="text-lg pb-3">
-                  <Link to="/" onClick={() => setIsMenuOpen(false)}>
-                    Inicio
+                  <Link to="/mdash" onClick={() => setIsMenuOpen(false)}>
+                    Perfil
                   </Link>
                 </li>
                 <li className="text-lg">

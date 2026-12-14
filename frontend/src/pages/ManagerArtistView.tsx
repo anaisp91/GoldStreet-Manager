@@ -144,10 +144,10 @@ export const ManagerArtistView = () => {
         {loadingMedia && <p>Cargando colecciones</p>}
         {!loadingMedia && !errorMedia && mediaSets && (
           <>
-            <p className="text-(--color-text) text-xl font-medium uppercase pb-15">
+            <p className="text-(--color-text) text-xl font-medium uppercase pb-4">
               Sus colecciones
             </p>
-            <ul>
+            <ul className="pb-10">
               {mediaSets.map((media) => (
                 <MediaSet
                   key={media.id}

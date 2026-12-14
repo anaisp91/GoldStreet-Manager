@@ -50,7 +50,7 @@ export const ManagerSetView = () => {
             <p className="text-(--color-text-muted) uppercase text-lg">
               Panel de colección
             </p>
-            <h2 className="text-(--color-text) text-5xl font-(family-name:--font-display) uppercase tracking-wider pt-4 pb-2">
+            <h2 className="text-(--color-text) text-5xl font-(family-name:--font-display) uppercase tracking-wide font-medium pt-4 pb-2">
               Colección <br />
               <span className="text-(--color-accent)">{mediaSet.name}</span>
             </h2>
@@ -65,14 +65,17 @@ export const ManagerSetView = () => {
               </div>
             )}
 
-            <section className="py-8">
-              <p className="text-(--color-text) text-2xl font-bold">
+            <section className="py-4">
+              <p className="text-(--color-text) text-2xl font-medium uppercase">
                 Fotografías
               </p>
               <ul className="text-(--color-text) text-lg font-bold grid grid-cols-1 gap-4 py-8 ">
                 {mediaSet.files.map((file) => (
-                  <li className="flex flex-col gap-2" key={file.publicId}>
-                    <div className="w-full aspect-square rounded-lg bg-(--color-surface) ">
+                  <li
+                    className="flex flex-col gap-2 border border-(--color-border) rounded-lg p-4"
+                    key={file.publicId}
+                  >
+                    <div className="w-full aspect-square rounded-lg  ">
                       <img
                         src={file.url}
                         alt={`fotografía del conjunto ${mediaSet.name}`}
