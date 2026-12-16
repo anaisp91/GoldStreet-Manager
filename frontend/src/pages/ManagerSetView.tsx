@@ -1,4 +1,4 @@
-import { Link, useParams } from "react-router-dom";
+import { useParams } from "react-router-dom";
 import { useEffect, useState } from "react";
 import type { MediaSetDetail } from "../types";
 import { getMediaByID } from "../services/mediaSetService";
@@ -76,18 +76,18 @@ export const ManagerSetView = () => {
       {!loading && !error && mediaSet && (
         <>
           <section className="bg-(--color-background) min-h-screen py-10 px-10 flex flex-col gap-3">
-            <p className="text-(--color-text-muted) uppercase text-lg">
+            <p className="text-(--color-text-muted) uppercase text-xl">
               Panel de colección
             </p>
             <h2 className="text-(--color-text) text-5xl font-(family-name:--font-display) uppercase tracking-wide font-medium pt-4 pb-2">
               Colección <br />
               <span className="text-(--color-accent)">{mediaSet.name}</span>
             </h2>
-            <p className="text-(--color-text-muted) text-xl pb-5">
+            <p className="text-(--color-text-muted) text-lg pb-5">
               Creado el {fomatedDate}
             </p>
             {mediaSet.description && (
-              <div className="bg-(--color-surface) border border-(--color-border) rounded-lg py-5 px-4 flex flex-col gap-3 mb-5">
+              <div className="bg-(--color-surface) border border-(--color-surface) rounded-lg py-5 px-4 flex flex-col gap-3 mb-5">
                 <p className="text-(--color-text-muted) text-lg w-full">
                   {mediaSet.description}
                 </p>
@@ -95,13 +95,13 @@ export const ManagerSetView = () => {
             )}
 
             <section className="py-4">
-              <p className="text-(--color-text) text-2xl font-medium uppercase">
+              <p className="text-(--color-text) text-xl font-medium uppercase">
                 Fotografías
               </p>
               <ul className="text-(--color-text) text-lg font-bold grid grid-cols-1 gap-4 py-8 ">
                 {mediaSet.files.map((file) => (
                   <li
-                    className="flex flex-col gap-2 border border-(--color-border) rounded-lg p-4"
+                    className="flex flex-col gap-2 border border-(--color-surface) bg-(--color-surface) rounded-lg p-4"
                     key={file.publicId}
                   >
                     <div className="w-full aspect-square rounded-lg  ">
@@ -113,40 +113,14 @@ export const ManagerSetView = () => {
                     </div>
                     <button
                       onClick={() => handleDownload(file.url, file.publicId)}
-                      className="w-full bg-(--color-accent) py-3 mt-3 rounded-lg"
+                      className="w-full bg-(--color-accent) py-3 mt-3 rounded-lg uppercase"
                     >
-                      Probar descarga
+                      Descargar
                     </button>
                   </li>
                 ))}
               </ul>
             </section>
-            <Link
-              to={`/artistView/${mediaSet.artistId}`}
-              className="flex flex-row gap-2 justify-center py-2"
-            >
-              <svg
-                className="w-7 h-7 text-(--color-text-muted)"
-                aria-hidden="true"
-                xmlns="http://www.w3.org/2000/svg"
-                width="24"
-                height="24"
-                fill="none"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  stroke="currentColor"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth="2"
-                  d="M5 12h14M5 12l4-4m-4 4 4 4"
-                />
-              </svg>
-
-              <p className="text-(--color-text-muted) text-lg">
-                Panel de artista
-              </p>
-            </Link>
           </section>
         </>
       )}

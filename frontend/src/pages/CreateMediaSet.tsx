@@ -2,7 +2,7 @@ import { useState } from "react";
 import type { MediaSetFromData } from "../types";
 import { createMediaSet } from "../services/mediaSetService";
 import axios from "axios";
-import { useNavigate, Link } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 
 export const CreateMediaSet = () => {
   const [formData, setFormData] = useState<MediaSetFromData>({
@@ -53,8 +53,8 @@ export const CreateMediaSet = () => {
   return (
     <section className="bg-(--color-backgroud) min-h-screen flex flex-col items-center py-10 px-10">
       <h2 className="text-(--color-text) uppercase text-6xl self-start font-(family-name:--font-display) font-medium tracking-wide">
-        <span className="text-(--color-accent) tracking-wide">Crea</span>
-        <br /> tu colección
+        <span className="text-(--color-accent) tracking-wide">Crea </span>
+        tu <br /> colección
       </h2>
 
       <form
@@ -127,27 +127,6 @@ export const CreateMediaSet = () => {
           {error && <p>{error}</p>}
         </button>
       </form>
-      <Link to={"/adash"} className="flex flex-row gap-2 justify-center py-5">
-        <svg
-          className="w-7 h-7 text-gray-400"
-          aria-hidden="true"
-          xmlns="http://www.w3.org/2000/svg"
-          width="24"
-          height="24"
-          fill="none"
-          viewBox="0 0 24 24"
-        >
-          <path
-            stroke="currentColor"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            strokeWidth="2"
-            d="M5 12h14M5 12l4-4m-4 4 4 4"
-          />
-        </svg>
-
-        <p className="text-gray-400 text-xl">Panel de gestión</p>
-      </Link>
     </section>
   );
 };

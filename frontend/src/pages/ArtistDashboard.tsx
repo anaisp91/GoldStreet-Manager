@@ -55,7 +55,7 @@ export const ArtistDashboard = () => {
 
       <Link
         to={"/create"}
-        className="bg-(--color-accent) w-full max-w-sm py-3 text-center text-(--color-text) rounded-md text-xl my-5 uppercase border border-(--color-accent) hover:bg-transparent transition-colors duration-300"
+        className="bg-(--color-accent) w-full max-w-sm py-3 text-center text-(--color-text) rounded-md text-xl my-3 uppercase border border-(--color-accent) hover:bg-transparent transition-colors duration-300"
       >
         Crear colección
       </Link>

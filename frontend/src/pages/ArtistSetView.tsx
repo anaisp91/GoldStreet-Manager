@@ -80,7 +80,7 @@ export const ArtistSetView = () => {
             </p>
           )}
           <section className="py-6">
-            <p className="text-(--color-text) text-2xl font-semibold">
+            <p className="text-(--color-text) text-xl font-semibold">
               Fotografías
             </p>
             <ul className="text-(--color-text) text-lg font-bold grid grid-cols-1 gap-4 py-8 ">
@@ -133,32 +133,6 @@ export const ArtistSetView = () => {
               </p>
             </div>
           </button>
-          <Link
-            to={"/adash"}
-            className="flex flex-row gap-2 justify-center py-8"
-          >
-            <svg
-              className="w-7 h-7 text-(--color-text-muted)"
-              aria-hidden="true"
-              xmlns="http://www.w3.org/2000/svg"
-              width="24"
-              height="24"
-              fill="none"
-              viewBox="0 0 24 24"
-            >
-              <path
-                stroke="currentColor"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth="2"
-                d="M5 12h14M5 12l4-4m-4 4 4 4"
-              />
-            </svg>
-
-            <p className="text-(--color-text-muted) text-xl">
-              Panel de gestión
-            </p>
-          </Link>
         </section>
       )}
     </>

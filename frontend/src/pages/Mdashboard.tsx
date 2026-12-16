@@ -84,7 +84,7 @@ export const Mdashboard = () => {
         Añadir Artista
       </Link>
 
-      <h3 className="text-(--color-text) text-2xl p-4 mt-3 tracking-wide uppercase">
+      <h3 className="text-(--color-text) text-xl p-4 mt-3 tracking-wide uppercase">
         Artistas
       </h3>
       {!loading && !error && artists.length === 0 && (
@@ -101,14 +101,12 @@ export const Mdashboard = () => {
             <ArtistCard key={artist.id} name={artist.name} id={artist.id} />
           ))}
       </ul>
-      <div className="flex  justify-between px-5 py-15">
+      <div className="flex  flex-col gap-4 pt-10 items-center">
         <Link to={"/update"}>
-          <p className=" py-8 hover:text-(--color-text-muted)">
-            Actualizar cuenta
-          </p>
+          <p className="  hover:text-(--color-text-muted)">Actualizar cuenta</p>
         </Link>
         <button type="button" onClick={handleDelete} disabled={deleting}>
-          <p className="py-8 text-(--color-text) hover:text-red-500 action:text-red-500 transition-colors duration-300">
+          <p className=" text-red-500 hover:text-red-500 action:text-red-500 transition-colors duration-300">
             Eliminar cuenta
           </p>
         </button>

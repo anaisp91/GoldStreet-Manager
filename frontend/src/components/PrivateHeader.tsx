@@ -14,7 +14,7 @@ export const PrivateHeader = () => {
 
   return (
     <>
-      <header className="bg-(--color-background) py-4 text-(--color-text-muted) flex flex-row justify-between px-10 items-center relative">
+      <header className="bg-(--color-background) py-6 text-(--color-text-muted) flex flex-row justify-between px-10 items-center relative">
         <p className="text-(--color-accent) font-(family-name:--font-display) uppercase tracking-widest text-3xl">
           traça
         </p>
