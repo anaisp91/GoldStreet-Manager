@@ -30,6 +30,33 @@ export const ManagerSetView = () => {
     fetchMediaSet();
   }, [id]);
 
+  const handleDownload = async (url: string) => {
+    try {
+      const response = await fetch(url);
+
+      if (!response.ok) {
+        throw new Error("Error al recuperar la imagen");
+      }
+
+      const blob = await response.blob();
+
+      const imageFile = new File([blob], "traca-fotografia.jpg", {
+        type: blob.type,
+      });
+
+      if (navigator.canShare?.({ files: [imageFile] })) {
+        await navigator.share({
+          files: [imageFile],
+          title: "Fotografía de Traça",
+        });
+      } else {
+        console.log("El dispositivo no permite compartir archivos");
+      }
+    } catch (error) {
+      console.error("Error al recuperar la imagen:", error);
+    }
+  };
+
   const fomatedDate = mediaSet?.createdAt
     ? new Date(mediaSet.createdAt).toLocaleDateString("es-ES", {
         day: "2-digit",
@@ -82,15 +109,12 @@ export const ManagerSetView = () => {
                         className="w-full aspect-square object-contain"
                       />
                     </div>
-                    <a
-                      href={file.url.replace(
-                        "/upload/",
-                        "/upload/fl_attachment,f_jpg/",
-                      )}
-                      className="w-full bg-(--color-accent) py-3 mt-3 rounded-lg text-center border border-(--color-border) hover:bg-transparent active:bg-transparent"
+                    <button
+                      onClick={() => handleDownload(file.url)}
+                      className="w-full bg-(--color-accent) py-3 mt-3 rounded-lg"
                     >
-                      Descargar
-                    </a>
+                      Probar descarga
+                    </button>
                   </li>
                 ))}
               </ul>
