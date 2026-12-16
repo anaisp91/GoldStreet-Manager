@@ -30,7 +30,7 @@ export const ManagerSetView = () => {
     fetchMediaSet();
   }, [id]);
 
-  const handleDownload = async (url: string) => {
+  const handleDownload = async (url: string, publicId: string) => {
     try {
       const response = await fetch(url);
 
@@ -40,7 +40,9 @@ export const ManagerSetView = () => {
 
       const blob = await response.blob();
 
-      const imageFile = new File([blob], "traca-fotografia.jpg", {
+      const imageName = `${publicId.split("/").pop()}.jpg`;
+
+      const imageFile = new File([blob], imageName, {
         type: blob.type,
       });
 
@@ -110,7 +112,7 @@ export const ManagerSetView = () => {
                       />
                     </div>
                     <button
-                      onClick={() => handleDownload(file.url)}
+                      onClick={() => handleDownload(file.url, file.publicId)}
                       className="w-full bg-(--color-accent) py-3 mt-3 rounded-lg"
                     >
                       Probar descarga
