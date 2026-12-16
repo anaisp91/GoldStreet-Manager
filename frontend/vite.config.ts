@@ -17,7 +17,7 @@ export default defineConfig({
         theme_color: "#17191f",
         background_color: "#17191f",
         display: "standalone",
-        start_url: "/",
+        start_url: "/app",
         icons: [
           {
             src: "/icons/traca-192.png",

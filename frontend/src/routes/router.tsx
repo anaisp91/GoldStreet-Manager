@@ -20,6 +20,7 @@ import {
 } from "../layouts";
 import { UpdateManager } from "../pages/UpdateManager";
 import { UpdateArtist } from "../pages/UpdateArtist";
+import { HomeRedirect } from "../components/HomeRedirect";
 
 export const router = createBrowserRouter([
   {
@@ -28,6 +29,10 @@ export const router = createBrowserRouter([
       {
         path: "/",
         element: <Home />,
+      },
+      {
+        path: "/app",
+        element: <HomeRedirect />,
       },
       {
         path: "/login",
