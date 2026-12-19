@@ -75,7 +75,7 @@ export const ManagerSetView = () => {
       {error && <p className="text-center text-(--color-text)">{error}</p>}
       {!loading && !error && mediaSet && (
         <>
-          <section className="bg-(--color-background) min-h-screen py-10 px-10 flex flex-col gap-3">
+          <section className="bg-(--color-background) min-h-screen py-10 px-8 flex flex-col gap-3">
             <p className="text-(--color-text-muted) uppercase text-xl">
               Panel de colección
             </p>

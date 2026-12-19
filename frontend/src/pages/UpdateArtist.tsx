@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useLocation, useNavigate, Link } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import type { UpdateData } from "../types";
 import { updateArtist } from "../services/artistService";
 
@@ -51,7 +51,7 @@ export const UpdateArtist = () => {
   };
 
   return (
-    <section className="py-10 bg-(--color-background) px-10 min-h-screen">
+    <section className="py-8 bg-(--color-background) px-10 min-h-screen">
       <p className="text-(--color-text-muted) uppercase text-xl mb-5">
         Panel de actualización
       </p>
@@ -158,27 +158,6 @@ export const UpdateArtist = () => {
           </p>
         )}
       </form>
-      <Link to={"/mdash"} className="flex flex-row gap-2 justify-center ">
-        <svg
-          className="w-7 h-7 text-(--color-text-muted)"
-          aria-hidden="true"
-          xmlns="http://www.w3.org/2000/svg"
-          width="24"
-          height="24"
-          fill="none"
-          viewBox="0 0 24 24"
-        >
-          <path
-            stroke="currentColor"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            strokeWidth="2"
-            d="M5 12h14M5 12l4-4m-4 4 4 4"
-          />
-        </svg>
-
-        <p className="text-(--color-text-muted) text-xl">Panel de gestión</p>
-      </Link>
     </section>
   );
 };

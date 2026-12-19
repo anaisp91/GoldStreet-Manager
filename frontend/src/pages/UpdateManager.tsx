@@ -2,7 +2,7 @@ import { useContext, useState } from "react";
 import { AuthContext } from "../contexts/AuthContext";
 import { updateMe } from "../services/authService";
 import type { UpdateData } from "../types";
-import { useNavigate, Link } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 
 export const UpdateManager = () => {
   const context = useContext(AuthContext);
@@ -48,11 +48,11 @@ export const UpdateManager = () => {
   };
 
   return (
-    <section className="min-h-screen py-10 px-10 bg-(--color-background)">
+    <section className="min-h-screen py-8 px-10 bg-(--color-background)">
       <p className="text-(--color-text-muted) uppercase text-xl mb-5">
         Panel de actualizacion
       </p>
-      <h2 className="text-6xl text-(--color-text) uppercase font-(family-name:--font-display)">
+      <h2 className="text-6xl text-(--color-text) uppercase font-(family-name:--font-display) font-medium">
         <span className="text-(--color-accent)"> Actualiza</span>
         <br /> los campos
       </h2>
@@ -153,27 +153,6 @@ export const UpdateManager = () => {
           {updating ? "Actualizando..." : "Actualizar"}
         </button>
       </form>
-      <Link to={"/mdash"} className="flex flex-row gap-2 justify-center py-10">
-        <svg
-          className="w-7 h-7 text-(--color-text-muted)"
-          aria-hidden="true"
-          xmlns="http://www.w3.org/2000/svg"
-          width="24"
-          height="24"
-          fill="none"
-          viewBox="0 0 24 24"
-        >
-          <path
-            stroke="currentColor"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            strokeWidth="2"
-            d="M5 12h14M5 12l4-4m-4 4 4 4"
-          />
-        </svg>
-
-        <p className="text-(--color-text-muted) text-xl ">Panel de gestión</p>
-      </Link>
     </section>
   );
 };

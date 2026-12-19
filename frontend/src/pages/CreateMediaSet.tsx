@@ -51,7 +51,7 @@ export const CreateMediaSet = () => {
   };
 
   return (
-    <section className="bg-(--color-backgroud) min-h-screen flex flex-col items-center py-10 px-10">
+    <section className="bg-(--color-backgroud) min-h-screen flex flex-col items-center py-8 px-10">
       <h2 className="text-(--color-text) uppercase text-6xl self-start font-(family-name:--font-display) font-medium tracking-wide">
         <span className="text-(--color-accent) tracking-wide">Crea </span>
         tu <br /> colección

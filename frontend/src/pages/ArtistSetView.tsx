@@ -64,11 +64,11 @@ export const ArtistSetView = () => {
       {error && <p>{error}</p>}
 
       {!loading && !error && mediaSet && (
-        <section className="bg-(--color-background) min-h-screen py-10 px-10 flex flex-col gap-3">
+        <section className="bg-(--color-background) min-h-screen py-8 px-10 flex flex-col gap-3">
           <p className="text-(--color-text-muted) uppercase text-xl">
             Panel de colección
           </p>
-          <h2 className="text-(--color-accent) text-5xl uppercase py-4 tracking-wide font-(family-name:--font-display) font-medium">
+          <h2 className="text-(--color-accent) text-6xl uppercase py-4 tracking-wide font-(family-name:--font-display) font-medium">
             {mediaSet?.name}
           </h2>
           <p className="text-(--color-text-muted) text-lg">
@@ -80,12 +80,15 @@ export const ArtistSetView = () => {
             </p>
           )}
           <section className="py-6">
-            <p className="text-(--color-text) text-xl font-semibold">
+            <p className="text-(--color-text) text-xl font-medium uppercase">
               Fotografías
             </p>
             <ul className="text-(--color-text) text-lg font-bold grid grid-cols-1 gap-4 py-8 ">
               {mediaSet.files.map((file) => (
-                <li key={file.publicId}>
+                <li
+                  key={file.publicId}
+                  className="bg-(--color-surface) rounded-lg"
+                >
                   <div className="w-full aspect-square rounded-lg ">
                     <img
                       src={file.url}
@@ -99,15 +102,15 @@ export const ArtistSetView = () => {
           </section>
           <Link
             to={`/aupdate/${id}`}
-            className="w-full  text-center border border-(--color-text-muted) rounded-lg py-5 px-10 mb-3 hover:bg-(--color-text-muted) group transition-colors duration-300"
+            className="w-full  text-center border border-(--color-accent) rounded-lg py-5 px-10 mb-3 hover:bg-(--color-text-muted) hover:border-(--color-text-muted) group transition-colors duration-300"
           >
-            <p className="text-(--color-text-muted) text-xl font-bold group-hover:text-black active:text-black">
+            <p className="text-(--color-text-muted) text-xl font-bold group-hover:text-black active:text-black ">
               Modificar conjunto
             </p>
           </Link>
 
           <button
-            className="flex flex-col gap-3 bg-transparent  w-full border border-red-500 rounded-lg py-5 px-10 items-center justify-center hover:bg-red-500 active:bg-red-500 group transition-colors duration-300"
+            className="flex flex-col gap-3 bg-transparent  w-full border border-red-500 rounded-lg py-5 px-10 items-center justify-center hover:bg-red-500  active:bg-red-500 group transition-colors duration-300"
             onClick={deleteMediaSet}
             disabled={deleting}
           >

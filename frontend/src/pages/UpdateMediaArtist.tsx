@@ -3,7 +3,7 @@ import {
   getMediaByID,
   updateMediaSetArtist,
 } from "../services/mediaSetService";
-import { useParams, useNavigate, Link } from "react-router-dom";
+import { useParams, useNavigate } from "react-router-dom";
 import type { UpdateMediaSetArtist, MediaSetDetail } from "../types/mediaSet";
 
 export const UpdateMediaArtist = () => {
@@ -110,29 +110,6 @@ export const UpdateMediaArtist = () => {
               {updating ? "Guardando cambios..." : "Modificar"}
             </button>
           </form>
-          <Link to={"/adash"} className="flex flex-row gap-2 justify-center ">
-            <svg
-              className="w-7 h-7 text-(--color-text-muted)"
-              aria-hidden="true"
-              xmlns="http://www.w3.org/2000/svg"
-              width="24"
-              height="24"
-              fill="none"
-              viewBox="0 0 24 24"
-            >
-              <path
-                stroke="currentColor"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth="2"
-                d="M5 12h14M5 12l4-4m-4 4 4 4"
-              />
-            </svg>
-
-            <p className="text-(--color-text-muted) text-xl">
-              Panel de gestión
-            </p>
-          </Link>
         </section>
       )}
     </>
