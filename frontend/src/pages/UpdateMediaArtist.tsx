@@ -5,6 +5,7 @@ import {
 } from "../services/mediaSetService";
 import { useParams, useNavigate } from "react-router-dom";
 import type { UpdateMediaSetArtist, MediaSetDetail } from "../types/mediaSet";
+import { BackButton } from "../components";
 
 export const UpdateMediaArtist = () => {
   const { id } = useParams();
@@ -110,6 +111,9 @@ export const UpdateMediaArtist = () => {
               {updating ? "Guardando cambios..." : "Modificar"}
             </button>
           </form>
+          <div className="w-full flex items-start px-10">
+            <BackButton to={`/aset/${id}`} />
+          </div>
         </section>
       )}
     </>

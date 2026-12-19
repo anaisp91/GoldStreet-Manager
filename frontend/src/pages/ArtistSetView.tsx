@@ -2,6 +2,7 @@ import { Link, useParams, useNavigate } from "react-router-dom";
 import { useState, useEffect } from "react";
 import type { MediaSetDetail } from "../types";
 import { getMediaByID, deleteMedia } from "../services/mediaSetService";
+import { BackButton } from "../components";
 
 export const ArtistSetView = () => {
   const { id } = useParams();
@@ -136,6 +137,9 @@ export const ArtistSetView = () => {
               </p>
             </div>
           </button>
+          <div className="w-full flex items-start px-10 mt-8">
+            <BackButton to="/adash" />
+          </div>
         </section>
       )}
     </>

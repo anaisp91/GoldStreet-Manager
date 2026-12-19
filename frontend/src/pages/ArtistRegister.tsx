@@ -2,6 +2,7 @@ import type { RegisterData } from "../types/auth";
 import { useState } from "react";
 import { createArtist } from "../services/artistService";
 import { useNavigate } from "react-router-dom";
+import { BackButton } from "../components";
 
 export const ArtistRegister = () => {
   const [formData, setFormData] = useState<RegisterData>({
@@ -133,6 +134,9 @@ export const ArtistRegister = () => {
         </button>
         {error && <p>{error}</p>}
       </form>
+      <div className=" w-full flex items-start px-10">
+        <BackButton to="/mdash" />
+      </div>
     </section>
   );
 };
