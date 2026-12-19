@@ -3,6 +3,7 @@ import type { MediaSetFromData } from "../types";
 import { createMediaSet } from "../services/mediaSetService";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
+import { BackButton } from "../components";
 
 export const CreateMediaSet = () => {
   const [formData, setFormData] = useState<MediaSetFromData>({
@@ -127,6 +128,9 @@ export const CreateMediaSet = () => {
           {error && <p>{error}</p>}
         </button>
       </form>
+      <div className="w-full flex items-start px-10">
+        <BackButton to="/adash" />
+      </div>
     </section>
   );
 };

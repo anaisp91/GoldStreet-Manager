@@ -2,6 +2,7 @@ import { useParams } from "react-router-dom";
 import { useEffect, useState } from "react";
 import type { MediaSetDetail } from "../types";
 import { getMediaByID } from "../services/mediaSetService";
+import { BackButton } from "../components";
 export const ManagerSetView = () => {
   const { id } = useParams();
   const [mediaSet, setMediaSet] = useState<MediaSetDetail>();
@@ -121,6 +122,9 @@ export const ManagerSetView = () => {
                 ))}
               </ul>
             </section>
+            <div className="w-full flex items-start px-10">
+              <BackButton to={`/artistView/${mediaSet.artistId}`} />
+            </div>
           </section>
         </>
       )}

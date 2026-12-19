@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { MediaSet, SetsSummary } from "../components";
+import { BackButton, MediaSet, SetsSummary } from "../components";
 import { useParams, Link, useNavigate } from "react-router-dom";
 import type { Artist, MediaSetManagerSummary } from "../types";
 import { getArtistById, deleteArtist } from "../services/artistService";
@@ -149,7 +149,7 @@ export const ManagerArtistView = () => {
             <p className="text-(--color-text) text-xl font-medium uppercase pb-4">
               Sus colecciones
             </p>
-            <ul className="pb-10">
+            <ul className="pb-6">
               {mediaSets.map((media) => (
                 <MediaSet
                   key={media.id}
@@ -164,15 +164,17 @@ export const ManagerArtistView = () => {
           </>
         )}
       </section>
-
-      <button
-        className="text-red-400 text-lg "
-        type="button"
-        disabled={deleting}
-        onClick={handleDelete}
-      >
-        Eliminar artista
-      </button>
+      <div className=" flex justify-between px-10">
+        <BackButton to="/mdash" />
+        <button
+          className="text-red-400 text-lg "
+          type="button"
+          disabled={deleting}
+          onClick={handleDelete}
+        >
+          Eliminar artista
+        </button>
+      </div>
 
       {errorDeleting && (
         <p className="text-center bg-red-500 rounded-lg">{errorDeleting}</p>

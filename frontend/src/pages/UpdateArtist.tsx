@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import type { UpdateData } from "../types";
 import { updateArtist } from "../services/artistService";
+import { BackButton } from "../components";
 
 export const UpdateArtist = () => {
   const location = useLocation();
@@ -158,6 +159,9 @@ export const UpdateArtist = () => {
           </p>
         )}
       </form>
+      <div className="w-full flex items-start px-10">
+        <BackButton to={`/artistView/${artistId}`} />
+      </div>
     </section>
   );
 };
