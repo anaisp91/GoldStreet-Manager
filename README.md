@@ -5,8 +5,8 @@ Traça is a web application designed to simplify photo management in tattoo stud
 
 Artists can upload photographs of their work whenever they have time, while managers can access, review and download the content whenever they need it — without interrupting the artists' workflow.
 
-Live application:** https://traca-app.netlify.app/  
-GitHub repository:** https://github.com/anaisp91/GoldStreet-Manager
+Live application: https://traca-app.netlify.app/  
+GitHub repository: https://github.com/anaisp91/GoldStreet-Manager
 
 ---
 
@@ -160,8 +160,8 @@ Traça es una aplicación web diseñada para simplificar la gestión de fotograf
 
 Los artistas pueden subir fotografías de sus trabajos cuando tienen disponibilidad, mientras que los managers pueden consultarlas y descargarlas cuando las necesitan, sin interrumpir el flujo de trabajo de los artistas.
 
-Aplicación:** https://traca-app.netlify.app/  
-Repositorio GitHub:** https://github.com/anaisp91/GoldStreet-Manager
+Aplicación: https://traca-app.netlify.app/  
+Repositorio GitHub: https://github.com/anaisp91/GoldStreet-Manager
 
 ---
 
